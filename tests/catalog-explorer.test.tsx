@@ -60,7 +60,7 @@ describe("Catalog explorer", () => {
       screen.getByRole("link", { name: "View tool: Image resizer" }),
     ).toBeTruthy();
     expect(
-      screen.queryByRole("link", { name: "View tool: Word counter" }),
+      screen.queryByRole("link", { name: "Open tool: Word counter" }),
     ).toBeNull();
 
     fireEvent.change(input, { target: { value: "webp" } });

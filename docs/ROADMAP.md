@@ -9,7 +9,7 @@
 
 ## v0.1.0 — Public preview (P0)
 
-- [ ] Word counter
+- [x] Word counter
 - [ ] Text diff
 - [ ] Case converter
 - [ ] Image compressor

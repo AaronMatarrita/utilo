@@ -114,4 +114,22 @@ describe("Static route registrations", () => {
       }),
     ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
   });
+
+  it("renders the available word counter instead of its development page", async () => {
+    const html = renderToStaticMarkup(
+      <FavoritesProvider>
+        {await ToolPage({
+          params: Promise.resolve({ category: "text", tool: "word-counter" }),
+        })}
+      </FavoritesProvider>,
+    );
+    expect(getTool("text", "word-counter")?.tool.availability).toBe(
+      "available",
+    );
+    expect(html).toContain("Your text");
+    expect(html).toContain("Characters without spaces");
+    expect(html).toContain("Reading time");
+    expect(html).toContain('aria-label="Favorite Word counter"');
+    expect(html).not.toContain("currently in development");
+  });
 });

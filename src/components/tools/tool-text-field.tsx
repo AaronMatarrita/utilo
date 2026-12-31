@@ -15,6 +15,7 @@ type ToolTextFieldProps = {
   monospace?: boolean;
   disabled?: boolean;
   required?: boolean;
+  className?: string;
 } & (
   | { readOnly: true; onChange?: never }
   | { readOnly?: false; onChange: (value: string) => void }
@@ -30,6 +31,7 @@ export function ToolTextField({
   monospace = false,
   disabled = false,
   required = false,
+  className,
   readOnly = false,
   onChange,
 }: ToolTextFieldProps) {
@@ -63,6 +65,7 @@ export function ToolTextField({
         className={cn(
           "min-h-40 resize-y",
           monospace && "font-mono text-code md:text-code",
+          className,
         )}
       />
       {error && (

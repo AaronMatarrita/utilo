@@ -134,10 +134,19 @@ are never generated on demand.
 | `/data`         | `csv-to-json`, `remove-duplicates`                      |
 
 The six category pages list their catalog entries, and the fifteen tool pages
-provide development status and links back to their categories. Each page derives
+render implemented tools or their development status. Each page derives
 its title and description from the catalog, and tool pages also have search
 keywords in their metadata. Before the first public release, static generation
 and indexing should reflect tool availability.
+
+The dynamic tool route maps implemented catalog IDs to feature components while
+keeping their manifests data-only. The Word counter is the first available
+tool. Its `count-words.ts` module computes statistics independently of React;
+`word-counter.tsx` composes the shared workspace, input, result and action
+components. Unicode-aware segmentation counts words, graphemes and sentences,
+with a basic Unicode fallback if the browser lacks `Intl.Segmenter`. Whitespace
+is excluded from the second character count; blank lines separate paragraphs.
+Reading time uses 200 words per minute, rounded up to the nearest second.
 
 Static content such as the homepage, `/favorites` and `/design-system` has
 its own fixed App Router route and is independent of category registrations.

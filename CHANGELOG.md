@@ -19,3 +19,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   and local copy, download and reset actions with an interactive design preview.
 - Add locally saved favorites across the catalog, tool pages and favorites
   view, with cross-tab synchronization and a session fallback for blocked storage.
+- Add the first functional tool, Word counter, with live word, character,
+  sentence and paragraph counts, reading-time estimation, copy and reset.
