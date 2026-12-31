@@ -1,0 +1,122 @@
+[
+  {
+    "name": "type: feature",
+    "color": "1D76DB",
+    "description": "New functionality"
+  },
+  {
+    "name": "type: bug",
+    "color": "D73A4A",
+    "description": "Unexpected behavior"
+  },
+  {
+    "name": "type: refactor",
+    "color": "5319E7",
+    "description": "Internal restructuring"
+  },
+  {
+    "name": "type: documentation",
+    "color": "0075CA",
+    "description": "Documentation"
+  },
+  {
+    "name": "type: maintenance",
+    "color": "6B7280",
+    "description": "Maintenance and housekeeping"
+  },
+  {
+    "name": "type: test",
+    "color": "0E8A16",
+    "description": "Automated tests"
+  },
+  {
+    "name": "area: text",
+    "color": "BFD4F2",
+    "description": "Changes to text"
+  },
+  {
+    "name": "area: images",
+    "color": "BFD4F2",
+    "description": "Changes to images"
+  },
+  {
+    "name": "area: developer",
+    "color": "BFD4F2",
+    "description": "Changes to developer"
+  },
+  {
+    "name": "area: documents",
+    "color": "BFD4F2",
+    "description": "Changes to documents"
+  },
+  {
+    "name": "area: productivity",
+    "color": "BFD4F2",
+    "description": "Changes to productivity"
+  },
+  {
+    "name": "area: data",
+    "color": "BFD4F2",
+    "description": "Changes to data"
+  },
+  {
+    "name": "area: core",
+    "color": "BFD4F2",
+    "description": "Changes to core"
+  },
+  {
+    "name": "area: ui",
+    "color": "BFD4F2",
+    "description": "Changes to ui"
+  },
+  {
+    "name": "area: ci-cd",
+    "color": "BFD4F2",
+    "description": "Changes to ci-cd"
+  },
+  {
+    "name": "priority: p0",
+    "color": "B60205",
+    "description": "Required for first public preview"
+  },
+  {
+    "name": "priority: p1",
+    "color": "D93F0B",
+    "description": "Required for stable v1.0"
+  },
+  {
+    "name": "priority: p2",
+    "color": "FBCA04",
+    "description": "Future enhancement"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366D6",
+    "description": "Dependency updates"
+  },
+  {
+    "name": "security",
+    "color": "B60205",
+    "description": "Security-related changes"
+  },
+  {
+    "name": "release",
+    "color": "0E8A16",
+    "description": "Release management"
+  },
+  {
+    "name": "breaking change",
+    "color": "B60205",
+    "description": "Incompatible change"
+  },
+  {
+    "name": "blocked",
+    "color": "D73A4A",
+    "description": "Requires a dependency or decision"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057FF",
+    "description": "Suitable for new contributors"
+  }
+]

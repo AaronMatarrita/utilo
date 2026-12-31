@@ -1,0 +1,39 @@
+name: Pull request validation
+on:
+  pull_request:
+    branches: [main, develop, staging]
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Pull request conventions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate title and branch flow
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        shell: bash
+        run: |
+          if [[ "$AUTHOR" != "dependabot[bot]" && ! "$PR_TITLE" =~ ^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-zA-Z0-9._/-]+\))?!?:[[:space:]].+ ]]; then
+            echo "Use a Conventional Commit title."
+            exit 1
+          fi
+
+          case "$BASE:$HEAD" in
+            develop:feature/*|develop:fix/*|develop:chore/*|develop:docs/*|develop:main|develop:staging|develop:dependabot/*|staging:develop|staging:main|main:staging|main:hotfix/*)
+              ;;
+            main:dependabot/*)
+              if [[ "$AUTHOR" != "dependabot[bot]" ]]; then
+                echo "Only Dependabot can use this exception."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "Branch flow is not allowed. See CONTRIBUTING.md."
+              exit 1
+              ;;
+          esac

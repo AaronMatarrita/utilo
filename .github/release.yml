@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: Breaking changes
+      labels: ["breaking change"]
+    - title: Features
+      labels: ["type: feature"]
+    - title: Fixes and security
+      labels: ["type: bug", security]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

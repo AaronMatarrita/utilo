@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Foundation",
+    "description": "Architecture, shared application shell and UI system."
+  },
+  {
+    "title": "v0.1.0",
+    "description": "First public preview: ten P0 tools."
+  },
+  {
+    "title": "v1.0.0",
+    "description": "Stable version: all fifteen tools."
+  },
+  {
+    "title": "v1.1.0",
+    "description": "Next compatible additions and improvements."
+  }
+]
