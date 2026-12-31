@@ -20,6 +20,9 @@ describe("Design system", () => {
     expect(html).toContain('for="example-text"');
     expect(html).toContain('aria-describedby="example-text-hint"');
     expect(html).toContain("Iconography");
+    expect(html).toContain("Tool workspace");
+    expect(html).toContain("Sample file");
+    expect(html).toContain("Output preview");
   });
 
   it("preserves disabled button and input validation attributes", () => {

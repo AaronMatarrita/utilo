@@ -41,6 +41,7 @@ src/
 ├── components/
 │   ├── design-system/
 │   ├── layout/
+│   ├── tools/
 │   └── ui/
 ├── config/
 │   ├── tools.ts
@@ -63,9 +64,9 @@ src/
 tests/
 ```
 
-Additional shared tool controls will be added under `src/components/tools/`
-and cross-feature React hooks under `src/hooks/` when required by their
-respective issues. Shared types belong in `src/types/`; feature-specific
+Shared tool controls live under `src/components/tools/`.
+Cross-feature React hooks will live under `src/hooks/` when required.
+Shared types belong in `src/types/`; feature-specific
 types remain with the feature.
 
 ## Module boundaries
@@ -224,6 +225,12 @@ listings and search, and adjust category counts to the same availability set.
 The favorites feature will add its own actions and state in its dedicated issue.
 
 ## Client-side processing and privacy
+
+Tools compose the shared workspace, panels, controlled input fields, options,
+result states and actions. Feature modules control processing and data state.
+The browser adapters in `lib/browser/` provide clipboard access, file metadata
+validation and local download creation for text or Blob results. These helpers
+are shared across feature categories and can be tested independently.
 
 ```mermaid
 flowchart LR

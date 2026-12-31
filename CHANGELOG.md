@@ -15,3 +15,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   stable identifiers, navigation, featured selections and local search.
 - Build the homepage, category directory and searchable category pages using
   responsive catalog cards and accessible local search controls.
+- Add reusable tool workspaces, text and file inputs, settings, result states,
+  and local copy, download and reset actions with an interactive design preview.

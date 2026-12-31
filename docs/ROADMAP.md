@@ -4,7 +4,8 @@
 
 - [x] Establish visual identity, themes, responsive navigation and layout.
 - [x] Build typed catalog, search and category pages.
-- [ ] Create shared tool components, favorites and local preferences.
+- [x] Create shared tool components.
+- [ ] Implement favorites and local preferences.
 
 ## v0.1.0 — Public preview (P0)
 
