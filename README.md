@@ -19,9 +19,11 @@ Open http://localhost:3000.
 
 ## Stack
 
-Next.js App Router, React, TypeScript, Tailwind CSS, Vitest and Vercel.
-Tools will process inputs in the browser and use shared UI components, including
-shadcn/ui when the product's visual system is implemented.
+Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui, Lucide Icons,
+Vitest and Vercel. Tools will process inputs in the browser and use shared UI
+components.
+
+The design system can be previewed at http://localhost:3000/design-system.
 
 ## Quality checks
 
@@ -37,6 +39,7 @@ shadcn/ui when the product's visual system is implemented.
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)

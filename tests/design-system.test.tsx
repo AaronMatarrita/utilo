@@ -1,0 +1,33 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import DesignSystem from "../src/app/design-system/page";
+import { TooltipProvider } from "../src/components/ui/tooltip";
+import { Button } from "../src/components/ui/button";
+import { Input } from "../src/components/ui/input";
+
+describe("Design system", () => {
+  it("renders the design preview and labeled controls", () => {
+    const html = renderToStaticMarkup(
+      <TooltipProvider>
+        <DesignSystem />
+      </TooltipProvider>,
+    );
+    expect(html).toContain("Design system");
+    expect(html).toContain("Change theme");
+    expect(html).toContain('for="example-text"');
+    expect(html).toContain('aria-describedby="example-text-hint"');
+    expect(html).toContain("Iconography");
+  });
+
+  it("preserves disabled button and input validation attributes", () => {
+    const button = renderToStaticMarkup(<Button disabled>Copy</Button>);
+    expect(button).toContain('disabled=""');
+    expect(button).toContain("bg-primary");
+
+    const input = renderToStaticMarkup(
+      <Input aria-invalid="true" aria-describedby="error" />,
+    );
+    expect(input).toContain('aria-invalid="true"');
+    expect(input).toContain('aria-describedby="error"');
+  });
+});
