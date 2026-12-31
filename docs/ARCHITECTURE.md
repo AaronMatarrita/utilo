@@ -131,10 +131,11 @@ are never generated on demand.
 | `/productivity` | `qr-generator`, `password-generator`, `date-calculator` |
 | `/data`         | `csv-to-json`, `remove-duplicates`                      |
 
-The current scaffolds provide development status pages for these twenty-one
-paths. Each page derives its title and description from the catalog, and tool
-pages also have search keywords in their metadata. Before the first public
-release, static generation and indexing should reflect tool availability.
+The six category pages list their catalog entries, and the fifteen tool pages
+provide development status and links back to their categories. Each page derives
+its title and description from the catalog, and tool pages also have search
+keywords in their metadata. Before the first public release, static generation
+and indexing should reflect tool availability.
 
 Static content such as the homepage, `/favorites` and `/design-system` has
 its own fixed App Router route and is independent of category registrations.
@@ -198,8 +199,29 @@ Below the `lg` breakpoint (64rem), the same navigation structure is presented
 in a modal shadcn/ui Sheet. It closes when a destination is selected, the user
 navigates browser history or the viewport returns to desktop size.
 The Favorites route remains a development placeholder until the local
-favorites feature is implemented. The overview and category pages similarly
-receive their catalog content in the subsequent Foundation issues.
+favorites feature is implemented.
+
+## Catalog presentation and search
+
+The homepage and category pages render their headings as Server Components and
+compose the shared `CatalogExplorer` as a Client Component. Reusable
+`ToolCard`, `ToolGrid` and `CategoryCard` components consume catalog records
+and adapt to the available width inside the application shell.
+
+The homepage presents featured tools and the category directory when the
+search query is empty. Typing a query displays matching tools in place. Each
+category page uses the same explorer with its category filter, allowing local
+search within that category. Search state remains in memory and the shared
+`searchTools` function provides matching without remote requests. The field
+supports Ctrl/Command+K to focus, Escape to clear, an explicit clear control,
+and accessible result-count and empty states.
+
+During development, all planned tools remain discoverable and are explicitly
+labeled as coming soon. Their links open the existing development status pages.
+Once a tool is available, its catalog record changes the card action to Open
+tool. Before public release, apply the available-only filter across catalog
+listings and search, and adjust category counts to the same availability set.
+The favorites feature will add its own actions and state in its dedicated issue.
 
 ## Client-side processing and privacy
 
