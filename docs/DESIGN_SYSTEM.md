@@ -79,6 +79,21 @@ monospaced font where helpful.
 - Transition common interactive state changes in 150–200 ms and honor reduced
   motion preferences.
 
+### Application shell
+
+- Use a 16rem sidebar on desktop (`lg`, 64rem and above) with textual Utilo
+  branding, overview navigation, category links and the local-processing note.
+- Use the same navigation in a left-side modal Sheet on smaller viewports, with
+  visible menu and close controls. Keep the theme selector in the page header.
+- Use a 72 px application header with a breadcrumb. On compact screens retain
+  the current page label and make ancestor destinations available from the menu.
+- Use a single flexible, minimum-width-zero main content column with responsive
+  horizontal gutters of 20, 24 and 32 px and a 1280 px maximum content width.
+- Give navigation rows and icon-only menu controls a minimum 44 px hit area.
+  Highlight the active category or destination with the sidebar accent tokens.
+- Provide a keyboard-visible skip link, clear focus treatment, accessible
+  current-location semantics and modal focus management.
+
 ## Components and icons
 
 The shadcn/ui source components live under `src/components/ui/` and consume
@@ -93,6 +108,8 @@ and Lucide icon library. Add further primitives when their features need them.
 | Badge                    | Compact metadata and status labels                                           |
 | Alert                    | Accessible feedback and validation messages                                  |
 | Dropdown menu            | Theme and other contextual choices                                           |
+| Sheet                    | Responsive navigation drawer                                                 |
+| Breadcrumb               | Current route and parent category hierarchy                                  |
 | Separator / Tooltip      | Grouping and supplementary accessible descriptions                           |
 
 Use Lucide icons with a consistent 1.8–2 px stroke and typical sizes of

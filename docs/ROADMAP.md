@@ -2,7 +2,7 @@
 
 ## Foundation
 
-- [ ] Establish visual identity, themes, responsive navigation and layout.
+- [x] Establish visual identity, themes, responsive navigation and layout.
 - [ ] Build typed catalog, search and category pages.
 - [ ] Create shared tool components, favorites and local preferences.
 

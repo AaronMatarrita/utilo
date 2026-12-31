@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import DesignSystem from "../src/app/design-system/page";
+import { ApplicationShell } from "../src/components/layout/application-shell";
 import { TooltipProvider } from "../src/components/ui/tooltip";
 import { Button } from "../src/components/ui/button";
 import { Input } from "../src/components/ui/input";
@@ -9,7 +10,9 @@ describe("Design system", () => {
   it("renders the design preview and labeled controls", () => {
     const html = renderToStaticMarkup(
       <TooltipProvider>
-        <DesignSystem />
+        <ApplicationShell>
+          <DesignSystem />
+        </ApplicationShell>
       </TooltipProvider>,
     );
     expect(html).toContain("Design system");
