@@ -32,6 +32,7 @@ src/
 │   ├── layout.tsx
 │   ├── page.tsx
 │   ├── design-system/
+│   ├── favorites/
 │   ├── [category]/
 │   │   ├── page.tsx
 │   │   └── [tool]/page.tsx
@@ -42,7 +43,8 @@ src/
 │   ├── layout/
 │   └── ui/
 ├── config/
-│   └── tool-routes.ts
+│   ├── tool-routes.ts
+│   └── navigation.ts
 ├── features/
 │   ├── text/
 │   ├── images/
@@ -134,8 +136,29 @@ Only tools that are ready for use will be advertised in the public catalog.
 Before the first public release, the static generation and indexing policy
 should reflect that availability.
 
-Static content such as the homepage and `/design-system` has its own fixed
-App Router route and is independent of category registrations.
+Static content such as the homepage, `/favorites` and `/design-system` has
+its own fixed App Router route and is independent of category registrations.
+
+## Application shell and navigation
+
+The root layout mounts `ApplicationShell` once, with the existing theme and
+tooltip providers. Route pages supply content through `children` and share
+the shell's page header, sidebar, main landmark and skip link. The application
+shell reads the current pathname on the client, while route pages retain their
+static Server Component composition.
+
+The data-only `src/config/navigation.ts` derives category links and breadcrumb
+hierarchies from the route manifests. Exact matches and active ancestor
+categories have distinct accessible current states. Navigation icons remain
+in the presentation layer and are shared with the design system preview.
+
+The desktop sidebar is persistent and scrollable independently of content.
+Below the `lg` breakpoint (64rem), the same navigation structure is presented
+in a modal shadcn/ui Sheet. It closes when a destination is selected, the user
+navigates browser history or the viewport returns to desktop size.
+The Favorites route remains a development placeholder until the local
+favorites feature is implemented. The overview and category pages similarly
+receive their catalog content in the subsequent Foundation issues.
 
 ## Client-side processing and privacy
 
