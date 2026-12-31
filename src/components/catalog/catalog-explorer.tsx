@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, SearchX, X } from "lucide-react";
 import { CategoryCard } from "@/components/catalog/category-card";
 import { ToolGrid } from "@/components/catalog/tool-grid";
+import { FavoriteTools } from "@/components/favorites/favorite-tools";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -124,6 +125,7 @@ export function CatalogExplorer({ category }: CatalogExplorerProps) {
 
       {showOverview ? (
         <>
+          <FavoriteTools overview />
           <section aria-labelledby="featured-heading" className="space-y-4">
             <h2 id="featured-heading" className="text-section">
               Popular tools

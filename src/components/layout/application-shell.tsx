@@ -6,6 +6,7 @@ import { MobileNavigation } from "@/components/layout/mobile-navigation";
 import { PageBreadcrumbs } from "@/components/layout/page-breadcrumbs";
 import { SidebarNavigation } from "@/components/layout/sidebar-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { FavoritesStorageNotice } from "@/components/favorites/favorites-storage-notice";
 
 export function ApplicationShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
@@ -40,6 +41,7 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
           className="min-w-0 flex-1 scroll-mt-20"
         >
           <div className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-6 sm:py-10 lg:px-8">
+            <FavoritesStorageNotice />
             {children}
           </div>
         </main>

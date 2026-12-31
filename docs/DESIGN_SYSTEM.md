@@ -39,9 +39,17 @@ are reserved for future data tools. Status messages use text and icons in
 addition to color.
 
 The user can choose Light, Dark or System. System is the initial preference.
-Only the selected theme is saved under `utilo-theme` in localStorage; it follows
+The selected theme is saved under `utilo-theme` in localStorage; it follows
 the operating system when System is selected. The layout applies the theme
 before hydration using next-themes to minimize visual flashing.
+
+### Favorites
+
+- Use a labeled 44 px star toggle with `aria-pressed` on tool cards and detail
+  pages. Filled stars and accent styling indicate saved tools in both themes.
+- Present favorites with the existing tool grid and a clear empty state.
+- Show loading during initial storage hydration and an accessible notice when
+  local persistence is unavailable. The current session remains usable.
 
 ## Typography
 

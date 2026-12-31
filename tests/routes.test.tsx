@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { FavoritesProvider } from "../src/components/favorites/favorites-provider";
 import { describe, expect, it } from "vitest";
 import CategoryPage, {
   dynamicParams as categoryDynamicParams,
@@ -72,9 +73,13 @@ describe("Static route registrations", () => {
       params: Promise.resolve({ category: "images", tool: "compress" }),
     };
     const categoryHtml = renderToStaticMarkup(
-      await CategoryPage(categoryProps),
+      <FavoritesProvider>
+        {await CategoryPage(categoryProps)}
+      </FavoritesProvider>,
     );
-    const toolHtml = renderToStaticMarkup(await ToolPage(toolProps));
+    const toolHtml = renderToStaticMarkup(
+      <FavoritesProvider>{await ToolPage(toolProps)}</FavoritesProvider>,
+    );
 
     expect(categoryHtml).toContain(">Images</h1>");
     expect(categoryHtml).toContain('aria-label="Find a tool in Images"');
@@ -83,6 +88,7 @@ describe("Static route registrations", () => {
     expect(categoryHtml).toContain('href="/images/convert"');
     expect(categoryHtml).not.toContain('href="/developer/json-formatter"');
     expect(toolHtml).toContain("Image compressor");
+    expect(toolHtml).toContain('aria-label="Favorite Image compressor"');
     expect(toolHtml).toContain('href="/images"');
     await expect(categoryMetadata(categoryProps)).resolves.toEqual({
       title: "Images | Utilo",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RoutePlaceholder } from "@/components/layout/route-placeholder";
+import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { getToolStaticParams } from "@/config/tool-routes";
 import { getTool } from "@/config/tools";
 
@@ -41,6 +42,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       description={`${route.tool.description} This tool is currently in development.`}
       backHref={route.category.path}
       backLabel={`Back to ${route.category.name}`}
+      action={<FavoriteToggle tool={route.tool} />}
     />
   );
 }

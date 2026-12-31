@@ -17,3 +17,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   responsive catalog cards and accessible local search controls.
 - Add reusable tool workspaces, text and file inputs, settings, result states,
   and local copy, download and reset actions with an interactive design preview.
+- Add locally saved favorites across the catalog, tool pages and favorites
+  view, with cross-tab synchronization and a session fallback for blocked storage.

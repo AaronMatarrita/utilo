@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RoutePlaceholder } from "@/components/layout/route-placeholder";
+import { FavoriteTools } from "@/components/favorites/favorite-tools";
 
 export const metadata: Metadata = {
   title: "Favorites | Utilo",
@@ -7,11 +7,15 @@ export const metadata: Metadata = {
 
 export default function FavoritesPage() {
   return (
-    <RoutePlaceholder
-      title="Favorites"
-      description="Favorites are currently in development. Once available, your saved tools will appear here."
-      backHref="/"
-      backLabel="Back to home"
-    />
+    <div className="space-y-8">
+      <div className="space-y-3">
+        <h1 className="text-page sm:text-display">Favorites</h1>
+        <p className="text-body max-w-2xl text-muted-foreground">
+          Keep your go-to tools in one place. Your favorites are stored on this
+          device.
+        </p>
+      </div>
+      <FavoriteTools />
+    </div>
   );
 }

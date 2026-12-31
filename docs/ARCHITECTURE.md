@@ -33,6 +33,7 @@ src/
 │   ├── page.tsx
 │   ├── design-system/
 │   ├── favorites/
+│   ├── favorites/
 │   ├── [category]/
 │   │   ├── page.tsx
 │   │   └── [tool]/page.tsx
@@ -170,7 +171,7 @@ Consumers should use the shared catalog APIs:
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `categoryCatalog` / `getCategory(id)`     | Category metadata and tools in manifest order                                                  |
 | `toolCatalog` / `getTool(category, slug)` | Full tool metadata and route resolution                                                        |
-| `getToolById(id)`                         | Resolve a stable identifier, including future favorites                                        |
+| `getToolById(id)`                         | Resolve a stable identifier, including saved favorites                                         |
 | `getTools(filters)`                       | Filter by category, priority, availability or featured status                                  |
 | `searchTools(query, filters)`             | Case- and accent-insensitive, multi-term search across names, descriptions, slugs and keywords |
 
@@ -199,8 +200,8 @@ The desktop sidebar is persistent and scrollable independently of content.
 Below the `lg` breakpoint (64rem), the same navigation structure is presented
 in a modal shadcn/ui Sheet. It closes when a destination is selected, the user
 navigates browser history or the viewport returns to desktop size.
-The Favorites route remains a development placeholder until the local
-favorites feature is implemented.
+The Favorites route displays locally saved catalog tools, including a loading
+state during hydration and an empty state with a link to browse tools.
 
 ## Catalog presentation and search
 
@@ -222,7 +223,24 @@ labeled as coming soon. Their links open the existing development status pages.
 Once a tool is available, its catalog record changes the card action to Open
 tool. Before public release, apply the available-only filter across catalog
 listings and search, and adjust category counts to the same availability set.
-The favorites feature will add its own actions and state in its dedicated issue.
+Favorite toggles are shared across catalog cards and tool detail pages. The
+homepage displays up to three saved tools with a link to the full favorites
+view.
+
+## Local preferences
+
+`FavoritesProvider` wraps the application shell and exposes a shared snapshot
+of saved tool IDs. The browser store in `lib/browser/favorites.ts` uses React's
+external-store subscription pattern with an empty, loading server snapshot.
+After hydration it loads `utilo-favorites` from localStorage, validates IDs
+against the catalog, removes duplicates and responds to cross-tab storage
+changes. If storage access or writing fails, the store retains favorites in
+memory and the shell displays a session-only notice. Invalid stored JSON falls
+back to an empty list.
+
+The existing `ThemeProvider` uses next-themes for Light, Dark and System,
+persisting only the preference in `utilo-theme`. Both preference features work
+without a backend and do not store tool inputs or results.
 
 ## Client-side processing and privacy
 
