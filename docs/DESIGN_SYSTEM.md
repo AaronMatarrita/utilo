@@ -1,0 +1,120 @@
+# Design system
+
+Utilo is a privacy-first collection of everyday digital tools. Its interface
+uses a quiet visual hierarchy, restrained color, recognizable controls and
+clear data-processing feedback. The product name is presented as plain text
+in Instrument Sans; a dedicated logo is deferred.
+
+The design system uses shadcn/ui primitives, Lucide icons and Tailwind CSS.
+The working component preview is available at `/design-system` during product
+development. It demonstrates the actual components in both themes without
+depending on static mockups.
+
+## Color and themes
+
+Use semantic classes such as `bg-background`, `text-foreground`, `bg-primary`
+and `border-input`. The theme values live in `src/app/globals.css` and map to
+shadcn/ui's CSS variables.
+
+| Token                    | Light     | Dark      | Purpose                        |
+| ------------------------ | --------- | --------- | ------------------------------ |
+| `background`             | `#F5F7F5` | `#111C1B` | Page canvas                    |
+| `foreground`             | `#182624` | `#F5F7F5` | Primary text                   |
+| `card`                   | `#FFFFFF` | `#1C2B29` | Cards and contained surfaces   |
+| `primary`                | `#006B63` | `#63E6CF` | Primary action and emphasis    |
+| `primary-foreground`     | `#FFFFFF` | `#182624` | Text on primary actions        |
+| `secondary`              | `#E5EFEB` | `#293E39` | Secondary actions              |
+| `muted`                  | `#EAF0ED` | `#293E39` | Subdued surfaces               |
+| `muted-foreground`       | `#526963` | `#A8BEB8` | Supporting content             |
+| `accent`                 | `#D5F5EB` | `#254A41` | Selected and hovered surfaces  |
+| `accent-foreground`      | `#145B51` | `#A4F6E4` | Text on accent surfaces        |
+| `border`                 | `#D8E2DE` | `#344946` | Decorative separators          |
+| `input`                  | `#83968F` | `#6C857D` | Interactive control boundary   |
+| `ring`                   | `#006B63` | `#63E6CF` | Focus indicator                |
+| `destructive`            | `#B32635` | `#FF9FA6` | Errors and destructive actions |
+| `destructive-foreground` | `#FFFFFF` | `#351114` | Text on destructive actions    |
+
+Popover and sidebar tokens follow the card and accent pairs. Chart tokens
+are reserved for future data tools. Status messages use text and icons in
+addition to color.
+
+The user can choose Light, Dark or System. System is the initial preference.
+Only the selected theme is saved under `utilo-theme` in localStorage; it follows
+the operating system when System is selected. The layout applies the theme
+before hydration using next-themes to minimize visual flashing.
+
+## Typography
+
+The application uses Instrument Sans for UI and IBM Plex Mono for source
+code, structured data and technical examples. Fontsource delivers both
+families from local build assets, so the application makes no external font
+requests at runtime.
+
+| Role            | Size / line height                | Weight |
+| --------------- | --------------------------------- | ------ |
+| Display         | 48 / 54 px (32 / 38 px on mobile) | 700    |
+| Page title      | 32 / 40 px                        | 700    |
+| Section title   | 24 / 32 px                        | 600    |
+| Card title      | 18 / 24 px                        | 600    |
+| Body            | 16 / 24 px                        | 400    |
+| Supporting text | 14 / 20 px                        | 400    |
+| Label           | 12 / 16 px                        | 500    |
+| Code            | 14 / 22 px                        | 400    |
+
+Use the shared semantic utilities `text-display`, `text-page`, `text-section`,
+`text-card-title`, `text-body`, `text-caption`, `text-label`, and `text-code`.
+Use sentence case for interface text. Align numbers and code with the
+monospaced font where helpful.
+
+## Layout and shape
+
+- Use a 4 px spacing grid with common gaps of 4, 8, 12, 16, 24, 32 and 48 px.
+- Use 8 px control corners, 12 px cards and 16 px overlays.
+- Favor clear borders and minimal shadow. Reserve stronger elevation for
+  overlays and transient elements.
+- Prefer a responsive single-column layout on small screens. Add columns
+  only when their content can retain comfortable reading width.
+- Default button and input heights are 40 px; use at least 44 px hit areas for
+  standalone touch navigation where possible. Keep icon-only controls labeled.
+- Transition common interactive state changes in 150–200 ms and honor reduced
+  motion preferences.
+
+## Components and icons
+
+The shadcn/ui source components live under `src/components/ui/` and consume
+semantic tokens. `components.json` configures the `new-york` registry style
+and Lucide icon library. Add further primitives when their features need them.
+
+| Component                | Pattern                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Button                   | Primary action, secondary, outline, ghost, destructive and disabled variants |
+| Card                     | Consistent titles, descriptions and content padding                          |
+| Input / Textarea / Label | Explicit labels, helper text and validation states                           |
+| Badge                    | Compact metadata and status labels                                           |
+| Alert                    | Accessible feedback and validation messages                                  |
+| Dropdown menu            | Theme and other contextual choices                                           |
+| Separator / Tooltip      | Grouping and supplementary accessible descriptions                           |
+
+Use Lucide icons with a consistent 1.8–2 px stroke and typical sizes of
+16, 20 or 24 px. The catalog's proposed category icons are `Type`, `Image`,
+`CodeXml`, `FileText`, `Layers`, and `Database`. Action controls use icons
+such as `Search`, `Star`, `Copy`, `Download`, `RotateCcw`, `Sun`, `Moon`,
+and `Monitor`. Icons accompanying visible text are decorative; icon-only
+controls must provide an accessible name.
+
+## Accessibility and interaction
+
+- Target WCAG 2.2 AA. Use the semantic theme pairs for sufficient text
+  contrast and reserve decorative borders for noninteractive surfaces.
+- Keep keyboard focus visually distinct. Do not rely on hover or color alone.
+- Expose invalid inputs with `aria-invalid`, visible error copy and associated
+  descriptions. Announce action results through an appropriate live region.
+- Disable unavailable actions and provide visible feedback during processing.
+- Preserve browser keyboard navigation, adjustable zoom and reduced motion.
+- Copy and export tools operate on explicit user action. Tool data remains
+  local to the browser, including during previews and validation.
+
+The selected token pairs achieve contrast ratios of approximately 14.54:1
+(light body text), 16.18:1 (dark body text), 6.40:1 (light primary button)
+and 10.25:1 (dark primary button). The target still requires checking the
+final interfaces with keyboard, contrast and responsive testing.
