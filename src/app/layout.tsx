@@ -4,6 +4,7 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource/ibm-plex-mono/400.css";
 import { ApplicationShell } from "@/components/layout/application-shell";
 import { ThemeProvider } from "@/components/theme-provider";
+import { FavoritesProvider } from "@/components/favorites/favorites-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
@@ -20,7 +21,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <ThemeProvider>
           <TooltipProvider delayDuration={300}>
-            <ApplicationShell>{children}</ApplicationShell>
+            <FavoritesProvider>
+              <ApplicationShell>{children}</ApplicationShell>
+            </FavoritesProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

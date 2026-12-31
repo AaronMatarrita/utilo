@@ -1,10 +1,15 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Home from "../src/app/page";
+import { FavoritesProvider } from "../src/components/favorites/favorites-provider";
 
 describe("Catalog homepage", () => {
   it("renders the featured tools, search and category entry points", () => {
-    const html = renderToStaticMarkup(<Home />);
+    const html = renderToStaticMarkup(
+      <FavoritesProvider>
+        <Home />
+      </FavoritesProvider>,
+    );
     expect(html).toContain("Everyday digital tools.");
     expect(html).toContain('aria-label="Find a tool"');
     expect(html).toContain("Popular tools");

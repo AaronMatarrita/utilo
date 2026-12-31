@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { catalogIcons } from "@/components/catalog/catalog-icons";
+import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -33,6 +34,9 @@ export function ToolCard({ tool }: { tool: CatalogTool }) {
             {action} <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
+        <div className="ml-auto">
+          <FavoriteToggle tool={tool} />
+        </div>
       </CardFooter>
     </Card>
   );

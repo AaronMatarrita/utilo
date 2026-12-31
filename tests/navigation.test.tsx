@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import FavoritesPage from "../src/app/favorites/page";
+import { FavoritesProvider } from "../src/components/favorites/favorites-provider";
 import { ApplicationShell } from "../src/components/layout/application-shell";
 import { PageBreadcrumbs } from "../src/components/layout/page-breadcrumbs";
 import { SidebarNavigation } from "../src/components/layout/sidebar-navigation";
@@ -78,9 +79,11 @@ describe("Application navigation", () => {
 
   it("provides the shared main landmark, skip link and mobile menu control", () => {
     const shell = renderToStaticMarkup(
-      <ApplicationShell>
-        <h1>Example page</h1>
-      </ApplicationShell>,
+      <FavoritesProvider>
+        <ApplicationShell>
+          <h1>Example page</h1>
+        </ApplicationShell>
+      </FavoritesProvider>,
     );
 
     expect(shell).toContain('href="#main-content"');
@@ -93,10 +96,14 @@ describe("Application navigation", () => {
     expect(shell).toContain("lg:block");
   });
 
-  it("provides a reachable favorites development page", () => {
-    const html = renderToStaticMarkup(<FavoritesPage />);
+  it("provides a reachable favorites page with hydration-safe loading state", () => {
+    const html = renderToStaticMarkup(
+      <FavoritesProvider>
+        <FavoritesPage />
+      </FavoritesProvider>,
+    );
     expect(html).toContain(">Favorites</h1>");
-    expect(html).toContain("currently in development");
-    expect(html).toContain('href="/"');
+    expect(html).toContain("Saved tools");
+    expect(html).toContain("Loading favorites");
   });
 });

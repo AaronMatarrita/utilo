@@ -1,8 +1,19 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render as renderComponent,
+  screen,
+} from "@testing-library/react";
+import type { ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CatalogExplorer } from "../src/components/catalog/catalog-explorer";
+import { FavoritesProvider } from "../src/components/favorites/favorites-provider";
+
+function render(component: ReactElement) {
+  return renderComponent(component, { wrapper: FavoritesProvider });
+}
 
 describe("Catalog explorer", () => {
   afterEach(cleanup);
