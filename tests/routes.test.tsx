@@ -66,7 +66,7 @@ describe("Static route registrations", () => {
     expect(getTool("images", "unknown")).toBeUndefined();
   });
 
-  it("renders labeled category and tool placeholders with valid back links", async () => {
+  it("renders category catalog pages and tool placeholders with valid links", async () => {
     const categoryProps = { params: Promise.resolve({ category: "images" }) };
     const toolProps = {
       params: Promise.resolve({ category: "images", tool: "compress" }),
@@ -77,7 +77,11 @@ describe("Static route registrations", () => {
     const toolHtml = renderToStaticMarkup(await ToolPage(toolProps));
 
     expect(categoryHtml).toContain(">Images</h1>");
-    expect(categoryHtml).toContain("currently in development");
+    expect(categoryHtml).toContain('aria-label="Find a tool in Images"');
+    expect(categoryHtml).toContain('href="/images/compress"');
+    expect(categoryHtml).toContain('href="/images/resize"');
+    expect(categoryHtml).toContain('href="/images/convert"');
+    expect(categoryHtml).not.toContain('href="/developer/json-formatter"');
     expect(toolHtml).toContain("Image compressor");
     expect(toolHtml).toContain('href="/images"');
     await expect(categoryMetadata(categoryProps)).resolves.toEqual({

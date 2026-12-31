@@ -1,22 +1,24 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CatalogExplorer } from "@/components/catalog/catalog-explorer";
 
 export default function Home() {
   return (
-    <section className="space-y-6">
+    <div className="space-y-8">
       <div className="space-y-3">
-        <h1 className="text-page sm:text-display">Everyday Digital Tools</h1>
+        <h1 className="text-page sm:text-display">Everyday digital tools.</h1>
         <p className="text-body max-w-2xl text-muted-foreground">
-          A privacy-first toolkit for text, images, development, documents,
-          productivity and data. Currently in development.
+          Simple tools for the tasks you do every day.
         </p>
       </div>
-      <Button asChild>
-        <Link href="/design-system">
-          Preview the design system <ArrowRight aria-hidden="true" />
+      <CatalogExplorer />
+      <footer className="border-t py-4">
+        <Link
+          href="/design-system"
+          className="text-caption text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Design system
         </Link>
-      </Button>
-    </section>
+      </footer>
+    </div>
   );
 }

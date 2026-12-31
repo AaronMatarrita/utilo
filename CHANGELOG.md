@@ -13,3 +13,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   a mobile navigation drawer and keyboard-accessible landmarks.
 - Add the typed catalog for all planned tools, with centralized metadata,
   stable identifiers, navigation, featured selections and local search.
+- Build the homepage, category directory and searchable category pages using
+  responsive catalog cards and accessible local search controls.
