@@ -22,7 +22,7 @@ export const textManifest = {
         "conteo",
       ],
       priority: "P0",
-      availability: "planned",
+      availability: "available",
       featured: true,
     },
     {

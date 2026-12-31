@@ -79,7 +79,7 @@ describe("Favorites", () => {
       </FavoritesProvider>,
     );
     expect(
-      screen.getByRole("link", { name: "View tool: Word counter" }),
+      screen.getByRole("link", { name: "Open tool: Word counter" }),
     ).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", { name: "Favorite Word counter" }),
@@ -145,7 +145,7 @@ describe("Favorites", () => {
       screen.getByRole("button", { name: "Favorite Word counter" }),
     );
     expect(
-      screen.getByRole("link", { name: "View tool: Word counter" }),
+      screen.getByRole("link", { name: "Open tool: Word counter" }),
     ).toBeTruthy();
   });
 

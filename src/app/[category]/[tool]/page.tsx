@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 import { RoutePlaceholder } from "@/components/layout/route-placeholder";
 import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { getToolStaticParams } from "@/config/tool-routes";
 import { getTool } from "@/config/tools";
+import { WordCounter } from "@/features/text/word-counter/word-counter";
+import type { ToolId } from "@/types/tool-route";
+
+const toolComponents: Partial<Record<ToolId, ComponentType>> = {
+  "text/word-counter": WordCounter,
+};
 
 type ToolPageProps = {
   params: Promise<{ category: string; tool: string }>;
@@ -35,6 +42,24 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const route = getTool(category, tool);
 
   if (!route) notFound();
+
+  const Tool = toolComponents[route.tool.id];
+  if (Tool) {
+    return (
+      <div className="space-y-8">
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <h1 className="text-page sm:text-display">{route.tool.name}</h1>
+            <FavoriteToggle tool={route.tool} />
+          </div>
+          <p className="text-body max-w-2xl text-muted-foreground">
+            {route.tool.description}
+          </p>
+        </div>
+        <Tool />
+      </div>
+    );
+  }
 
   return (
     <RoutePlaceholder
