@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LayoutGrid, ShieldCheck, Star, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { categoryIcons } from "@/components/layout/category-icons";
+import { catalogIcons } from "@/components/catalog/catalog-icons";
 import { Button } from "@/components/ui/button";
 import {
   categoryNavigation,
@@ -98,7 +98,7 @@ export function SidebarNavigation({
               <NavigationItem
                 key={item.id}
                 item={item}
-                icon={categoryIcons[item.id]}
+                icon={catalogIcons[item.icon]}
                 pathname={pathname}
                 onNavigate={onNavigate}
               />

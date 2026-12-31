@@ -48,7 +48,7 @@ describe("Application navigation", () => {
     ]);
     expect(getBreadcrumbs("/images/compress/")).toEqual([
       overviewNavigation.allTools,
-      { id: "images", href: "/images", label: "Images" },
+      { href: "/images", label: "Images" },
       { href: "/images/compress", label: "Image compressor" },
     ]);
     expect(getBreadcrumbs("/images/word-counter").at(-1)?.label).toBe(

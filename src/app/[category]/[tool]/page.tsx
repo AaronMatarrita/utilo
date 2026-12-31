@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RoutePlaceholder } from "@/components/layout/route-placeholder";
-import { getTool, getToolStaticParams } from "@/config/tool-routes";
-import { categoryPath } from "@/lib/routes";
+import { getToolStaticParams } from "@/config/tool-routes";
+import { getTool } from "@/config/tools";
 
 type ToolPageProps = {
   params: Promise<{ category: string; tool: string }>;
@@ -22,7 +22,11 @@ export async function generateMetadata({
 
   if (!route) notFound();
 
-  return { title: `${route.tool.name} | Utilo` };
+  return {
+    title: `${route.tool.name} | Utilo`,
+    description: route.tool.description,
+    keywords: [...route.tool.keywords],
+  };
 }
 
 export default async function ToolPage({ params }: ToolPageProps) {
@@ -34,8 +38,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
   return (
     <RoutePlaceholder
       title={route.tool.name}
-      description="This tool is currently in development."
-      backHref={categoryPath(route.category.id)}
+      description={`${route.tool.description} This tool is currently in development.`}
+      backHref={route.category.path}
       backLabel={`Back to ${route.category.name}`}
     />
   );

@@ -10,7 +10,7 @@ import ToolPage, {
   generateMetadata as toolMetadata,
   generateStaticParams as toolParams,
 } from "../src/app/[category]/[tool]/page";
-import { getCategory, getTool } from "../src/config/tool-routes";
+import { getCategory, getTool } from "../src/config/tools";
 import { categoryPath, toolPath } from "../src/lib/routes";
 
 describe("Static route registrations", () => {
@@ -82,10 +82,16 @@ describe("Static route registrations", () => {
     expect(toolHtml).toContain('href="/images"');
     await expect(categoryMetadata(categoryProps)).resolves.toEqual({
       title: "Images | Utilo",
+      description:
+        "Compress, resize and convert images directly in your browser.",
     });
-    await expect(toolMetadata(toolProps)).resolves.toEqual({
+    const metadata = await toolMetadata(toolProps);
+    expect(metadata).toMatchObject({
       title: "Image compressor | Utilo",
+      description:
+        "Reduce JPG and WebP file sizes with adjustable quality and a size comparison.",
     });
+    expect(metadata.keywords).toContain("compress");
   });
 
   it("rejects unregistered route parameters", async () => {

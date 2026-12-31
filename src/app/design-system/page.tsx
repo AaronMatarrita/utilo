@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ComponentExamples } from "@/components/design-system/component-examples";
-import { categoryIcons } from "@/components/layout/category-icons";
+import { catalogIcons } from "@/components/catalog/catalog-icons";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { categoryManifests } from "@/config/tool-routes";
+import { categoryCatalog } from "@/config/tools";
 
 export const metadata: Metadata = {
   title: "Design system | Utilo",
@@ -94,8 +94,8 @@ export default function DesignSystem() {
           Iconography
         </h2>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categoryManifests.map(({ id, name }) => {
-            const Icon = categoryIcons[id];
+          {categoryCatalog.map(({ id, name, icon }) => {
+            const Icon = catalogIcons[icon];
             return (
               <li
                 key={id}

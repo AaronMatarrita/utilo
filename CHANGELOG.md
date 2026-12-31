@@ -11,3 +11,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   generated development pages for the planned tool hierarchy.
 - Add a responsive application shell with shared navigation, breadcrumbs,
   a mobile navigation drawer and keyboard-accessible landmarks.
+- Add the typed catalog for all planned tools, with centralized metadata,
+  stable identifiers, navigation, featured selections and local search.
