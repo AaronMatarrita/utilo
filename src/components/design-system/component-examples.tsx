@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { copyText } from "@/lib/browser/clipboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,7 +47,7 @@ export function ComponentExamples() {
   async function copySample() {
     setCopying(true);
     try {
-      await navigator.clipboard.writeText(sample);
+      await copyText(sample);
       setFeedback({ kind: "success", message: "Sample copied to clipboard." });
     } catch {
       setFeedback({

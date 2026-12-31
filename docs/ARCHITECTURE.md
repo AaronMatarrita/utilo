@@ -1,28 +1,178 @@
 # Architecture
 
-Utilo is a static Next.js application. User-provided input, files and transformed
-results stay in the browser. No account, backend or database is required.
+Utilo is a static, privacy-first Next.js App Router application. It organizes
+tools into independent feature modules and executes user data processing in the
+browser. Its core architecture supports the first public preview of ten tools
+and the complete initial catalog of fifteen tools.
 
-## Planned structure
+## Architecture overview
 
-- `src/app/`: application layout, pages, static category and tool routes.
-- `src/components/`: reusable layout, UI and tool input/output components.
-- `src/config/tools.ts`: typed catalog, navigation and static route metadata.
-- `src/features/`: independent modules by tool category, with pure processing
-  functions separated from UI.
-- `src/hooks/`, `src/lib/`, `src/types/`: shared utilities.
-- `tests/`: automated tests across features.
+```mermaid
+flowchart TD
+  App["App Router: pages, layouts, metadata"] --> Config["Configuration: route registry and catalog"]
+  App --> Features["Feature modules"]
+  App --> Components["Shared interface components"]
+  Config --> Manifests["Category route manifests"]
+  Features --> Components
+  Features --> Shared["Shared utilities, hooks and types"]
+  Components --> Shared
+  Manifests --> Shared
+```
 
-Dynamic route segments will be enumerated at build time with
-`generateStaticParams`. Browser-only APIs are used inside client components or
-browser-executed functions. Heavy processing dependencies are loaded lazily.
-Web Workers can be introduced when measured processing cost warrants them.
+The composition of a route belongs to `app`, while a feature owns its tool UI,
+processing algorithms and feature-specific types. The configuration layer
+aggregates lightweight manifests for static routing and the future tool catalog.
+Shared interface components use the [design system](DESIGN_SYSTEM.md).
 
-Preferences and favorites may use localStorage. Tool inputs, uploaded files and
-passwords are not persisted. Use Web Crypto for UUID and password generation,
-validate imported content, and sanitize rendered Markdown.
+## Directory structure
 
-## Delivery
+```text
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── design-system/
+│   ├── [category]/
+│   │   ├── page.tsx
+│   │   └── [tool]/page.tsx
+│   ├── not-found.tsx
+│   └── robots.ts
+├── components/
+│   ├── design-system/
+│   ├── layout/
+│   └── ui/
+├── config/
+│   └── tool-routes.ts
+├── features/
+│   ├── text/
+│   ├── images/
+│   ├── developer/
+│   ├── documents/
+│   ├── productivity/
+│   └── data/
+├── lib/
+│   ├── browser/
+│   ├── routes.ts
+│   └── utils.ts
+└── types/
+    └── tool-route.ts
+tests/
+```
 
-`npm run build` exports the application to `out/`. GitHub Actions validates
-changes. Vercel serves static deployments from the Git integration.
+Additional shared tool controls will be added under `src/components/tools/`
+and cross-feature React hooks under `src/hooks/` when required by their
+respective issues. Shared types belong in `src/types/`; feature-specific
+types remain with the feature.
+
+## Module boundaries
+
+| Layer        | Responsibility                                                       |
+| ------------ | -------------------------------------------------------------------- |
+| `app`        | Static route generation, page composition, metadata and layout       |
+| `config`     | Lightweight, typed registration of the valid route hierarchy         |
+| `features`   | Individual tool logic, interaction and category-specific shared code |
+| `components` | Reusable presentation and accessible interface primitives            |
+| `lib`        | Reusable, feature-independent functions and browser API adapters     |
+| `types`      | Data contracts shared across layers                                  |
+
+Dependencies flow toward shared modules. Feature code may use shared components
+and utilities. Pure processing functions do not import React, Next.js or UI
+modules. A feature should not import another category's implementation; when
+multiple categories genuinely need the same capability, extract it into `lib`.
+The configuration layer imports only data-only feature manifests. Tool
+components are composed by the application rather than included in the
+route manifest, which keeps static route discovery independent of browser
+APIs and large libraries.
+
+## Feature modules
+
+Each category owns a `manifest.ts` file that satisfies the shared
+`CategoryManifest` contract. The manifest supplies the category identifier,
+display name and planned tool slugs. Once a tool is implemented, it owns a
+directory within the category. For example:
+
+```text
+features/text/
+├── manifest.ts
+└── word-counter/
+    ├── word-counter.tsx       # Client component and interaction state
+    ├── count-words.ts         # Pure transformation function
+    └── types.ts               # Feature-specific contracts, when needed
+```
+
+Keep state local to the tool unless another feature needs that state. Write unit
+tests for the pure processing functions in `tests/`, including valid, empty,
+invalid and boundary inputs. Browser API adapters should be tested separately.
+The images module will share decoding, preview and export code across its three
+tools so that the compressor, resizer and converter retain a consistent
+processing pipeline.
+
+## Static routing
+
+Route paths are registered in the six category manifests and exposed through
+`src/config/tool-routes.ts`. `src/lib/routes.ts` provides consistent path
+builders. The App Router enumerates these routes with `generateStaticParams`
+during compilation and awaits the asynchronous `params` passed to each page.
+Unregistered categories, mismatched tool/category pairs and unknown slugs
+resolve to `notFound()`. `dynamicParams = false` ensures unregistered routes
+are never generated on demand.
+
+| Category route  | Tool slugs                                              |
+| --------------- | ------------------------------------------------------- |
+| `/text`         | `word-counter`, `text-diff`, `case-converter`           |
+| `/images`       | `compress`, `resize`, `convert`                         |
+| `/developer`    | `json-formatter`, `uuid-generator`, `base64`            |
+| `/documents`    | `converter`                                             |
+| `/productivity` | `qr-generator`, `password-generator`, `date-calculator` |
+| `/data`         | `csv-to-json`, `remove-duplicates`                      |
+
+The current scaffolds provide minimal development status pages for these
+twenty-one paths. The typed catalog issue will extend route entries with
+descriptions, search keywords, icons, priorities and availability. It should
+reuse the registered slugs rather than introduce a separate path inventory.
+Only tools that are ready for use will be advertised in the public catalog.
+Before the first public release, the static generation and indexing policy
+should reflect that availability.
+
+Static content such as the homepage and `/design-system` has its own fixed
+App Router route and is independent of category registrations.
+
+## Client-side processing and privacy
+
+```mermaid
+flowchart LR
+  Input["User input or local file"] --> Validation["Input validation"]
+  Validation --> Processor["Pure function or browser API"]
+  Processor --> Output["In-memory result and preview"]
+  Output --> Action["Explicit copy or local download"]
+```
+
+- Server Components generate static UI and metadata from public manifest data.
+- Client Components handle interactive inputs, state and local processing.
+- Browser APIs are accessed only in browser-executed handlers, effects or
+  utility functions, never during module evaluation or prerendering. The
+  shared clipboard adapter in `lib/browser/clipboard.ts` centralizes one such
+  capability and lets the caller handle unsupported browsers or permission
+  failures.
+- Heavy dependencies should be imported at the point of use, ideally via a
+  dynamic import, so the catalog and unrelated tool pages remain lightweight.
+  Introduce Web Workers when profiling shows processing blocks the UI.
+- LocalStorage is reserved for non-sensitive user preferences such as the
+  theme and favorites. Text, files, passwords and generated results remain in
+  memory during the active session; do not persist or upload them.
+- Validate file input and revoke temporary object URLs after their use. Use
+  Web Crypto for password and UUID generation. Sanitize or isolate content
+  produced from imported Markdown.
+
+## Delivery and verification
+
+`next.config.ts` enables `output: "export"`. `npm run build` produces static
+HTML, scripts, style sheets and other assets under `out/`. No runtime backend,
+account system or database is required for the planned tools. Vercel serves
+these assets after the corresponding Git integration deployment.
+
+Automated checks run lint, format verification, TypeScript, Vitest and the
+production build. Route tests verify the planned category/tool combinations,
+unique paths and invalid lookups. Each new tool should include processing tests
+and be tested in the browser for accessibility, file handling and local-only
+processing before it is considered ready for publication.
