@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComponentExamples } from "@/components/design-system/component-examples";
+import { ToolWorkspaceExample } from "@/components/design-system/tool-workspace-example";
 import { catalogIcons } from "@/components/catalog/catalog-icons";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { categoryCatalog } from "@/config/tools";
@@ -87,6 +88,13 @@ export default function DesignSystem() {
           Components
         </h2>
         <ComponentExamples />
+      </section>
+
+      <section aria-labelledby="tool-workspace-heading" className="space-y-4">
+        <h2 id="tool-workspace-heading" className="text-section">
+          Tool workspace
+        </h2>
+        <ToolWorkspaceExample />
       </section>
 
       <section aria-labelledby="icons-heading" className="space-y-4">

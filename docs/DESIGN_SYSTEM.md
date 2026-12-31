@@ -105,6 +105,7 @@ and Lucide icon library. Add further primitives when their features need them.
 | Button                   | Primary action, secondary, outline, ghost, destructive and disabled variants |
 | Card                     | Consistent titles, descriptions and content padding                          |
 | Input / Textarea / Label | Explicit labels, helper text and validation states                           |
+| Native select / Switch   | Labeled format choices and toggleable options                                |
 | Badge                    | Compact metadata and status labels                                           |
 | Alert                    | Accessible feedback and validation messages                                  |
 | Dropdown menu            | Theme and other contextual choices                                           |
@@ -118,6 +119,28 @@ Use Lucide icons with a consistent 1.8–2 px stroke and typical sizes of
 such as `Search`, `Star`, `Copy`, `Download`, `RotateCcw`, `Sun`, `Moon`,
 and `Monitor`. Icons accompanying visible text are decorative; icon-only
 controls must provide an accessible name.
+
+## Shared tool interface
+
+Compose tool pages with the reusable components in `src/components/tools/`.
+The interactive reference is available at `/design-system` under Tool workspace.
+
+| Component       | Responsibility                                                                   |
+| --------------- | -------------------------------------------------------------------------------- |
+| `ToolWorkspace` | Responsive input, options and result layout                                      |
+| `ToolPanel`     | Titled card with optional description and footer                                 |
+| `ToolTextField` | Controlled text input or selectable read-only output, with accessible validation |
+| `ToolFileInput` | Single local file selection, drag and drop, size and format checks, removal      |
+| `ToolOptions`   | Labeled fieldset for tool-specific settings                                      |
+| `ToolResult`    | Empty, processing, ready and error states                                        |
+| `ToolActions`   | Copy text, download text or binary data and reset through explicit actions       |
+
+Features own their input, settings, results and reset behavior. Pass null for
+unavailable copy or download values and omit unused actions. Pass an empty
+string to allow copying an intentionally empty result. Action feedback is
+announced through live regions, and errors are visible. File format and size
+checks provide early feedback; actual parsers must validate their input.
+File metadata and results stay in the browser.
 
 ## Accessibility and interaction
 
