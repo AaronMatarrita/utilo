@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RoutePlaceholder } from "@/components/layout/route-placeholder";
-import { getCategory, getCategoryStaticParams } from "@/config/tool-routes";
+import { getCategoryStaticParams } from "@/config/tool-routes";
+import { getCategory } from "@/config/tools";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -21,7 +22,10 @@ export async function generateMetadata({
 
   if (!manifest) notFound();
 
-  return { title: `${manifest.name} | Utilo` };
+  return {
+    title: `${manifest.name} | Utilo`,
+    description: manifest.description,
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -33,7 +37,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <RoutePlaceholder
       title={manifest.name}
-      description="This category is currently in development."
+      description={`${manifest.description} This category is currently in development.`}
       backHref="/"
       backLabel="Back to home"
     />

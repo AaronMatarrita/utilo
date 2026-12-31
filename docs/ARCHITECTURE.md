@@ -21,7 +21,7 @@ flowchart TD
 
 The composition of a route belongs to `app`, while a feature owns its tool UI,
 processing algorithms and feature-specific types. The configuration layer
-aggregates lightweight manifests for static routing and the future tool catalog.
+aggregates lightweight manifests for the typed tool catalog and static routing.
 Shared interface components use the [design system](DESIGN_SYSTEM.md).
 
 ## Directory structure
@@ -43,6 +43,7 @@ src/
 │   ├── layout/
 │   └── ui/
 ├── config/
+│   ├── tools.ts
 │   ├── tool-routes.ts
 │   └── navigation.ts
 ├── features/
@@ -57,6 +58,7 @@ src/
 │   ├── routes.ts
 │   └── utils.ts
 └── types/
+    ├── tool-catalog.ts
     └── tool-route.ts
 tests/
 ```
@@ -89,9 +91,9 @@ APIs and large libraries.
 ## Feature modules
 
 Each category owns a `manifest.ts` file that satisfies the shared
-`CategoryManifest` contract. The manifest supplies the category identifier,
-display name and planned tool slugs. Once a tool is implemented, it owns a
-directory within the category. For example:
+`CategoryManifest` contract. The manifest supplies category and tool metadata
+as data-only records. Once a tool is implemented, it owns a directory within
+the category. For example:
 
 ```text
 features/text/
@@ -111,7 +113,8 @@ processing pipeline.
 
 ## Static routing
 
-Route paths are registered in the six category manifests and exposed through
+Route paths are registered in the six category manifests, aggregated through
+`src/config/tools.ts` and projected into static parameters by
 `src/config/tool-routes.ts`. `src/lib/routes.ts` provides consistent path
 builders. The App Router enumerates these routes with `generateStaticParams`
 during compilation and awaits the asynchronous `params` passed to each page.
@@ -128,16 +131,53 @@ are never generated on demand.
 | `/productivity` | `qr-generator`, `password-generator`, `date-calculator` |
 | `/data`         | `csv-to-json`, `remove-duplicates`                      |
 
-The current scaffolds provide minimal development status pages for these
-twenty-one paths. The typed catalog issue will extend route entries with
-descriptions, search keywords, icons, priorities and availability. It should
-reuse the registered slugs rather than introduce a separate path inventory.
-Only tools that are ready for use will be advertised in the public catalog.
-Before the first public release, the static generation and indexing policy
-should reflect that availability.
+The current scaffolds provide development status pages for these twenty-one
+paths. Each page derives its title and description from the catalog, and tool
+pages also have search keywords in their metadata. Before the first public
+release, static generation and indexing should reflect tool availability.
 
 Static content such as the homepage, `/favorites` and `/design-system` has
 its own fixed App Router route and is independent of category registrations.
+
+## Typed tool catalog
+
+`src/types/tool-catalog.ts` defines the category, tool, icon, availability,
+priority and filter contracts. The category manifests are the authoritative
+metadata source. The catalog derives the following fields once from those
+manifests:
+
+- Category records have a stable identifier, name, description, icon key, path
+  and their associated tools.
+- Tool records have a category-qualified identifier (`text/word-counter`),
+  slug, name, description, category identifier, path, icon key, keywords,
+  priority (`P0` or `P1`), availability (`planned` or `available`) and
+  featured flag. IDs and paths are derived from the registered slugs and should
+  remain stable after publication.
+- The icon keys resolve to Lucide components in
+  `src/components/catalog/catalog-icons.ts`. The manifests and catalog remain
+  serializable and independent of React.
+
+The catalog currently contains six categories and fifteen planned tools,
+split into ten P0 and five P1 entries. The featured subset is an editorial
+selection of the word counter, image compressor and JSON formatter; it does not
+require analytics or a backend.
+
+Consumers should use the shared catalog APIs:
+
+| API                                       | Purpose                                                                                        |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `categoryCatalog` / `getCategory(id)`     | Category metadata and tools in manifest order                                                  |
+| `toolCatalog` / `getTool(category, slug)` | Full tool metadata and route resolution                                                        |
+| `getToolById(id)`                         | Resolve a stable identifier, including future favorites                                        |
+| `getTools(filters)`                       | Filter by category, priority, availability or featured status                                  |
+| `searchTools(query, filters)`             | Case- and accent-insensitive, multi-term search across names, descriptions, slugs and keywords |
+
+The search logic uses local metadata, requires all query terms to match, and
+preserves the catalog order. An empty query returns the filtered catalog.
+Search and category views can explicitly request planned records during
+development. Public tool listings should request `availability: "available"`
+to include only usable tools. Completing a tool changes its availability in
+its existing category manifest.
 
 ## Application shell and navigation
 
@@ -148,9 +188,10 @@ shell reads the current pathname on the client, while route pages retain their
 static Server Component composition.
 
 The data-only `src/config/navigation.ts` derives category links and breadcrumb
-hierarchies from the route manifests. Exact matches and active ancestor
-categories have distinct accessible current states. Navigation icons remain
-in the presentation layer and are shared with the design system preview.
+hierarchies from the tool catalog. Exact matches and active ancestor
+categories have distinct accessible current states. Navigation icon keys are
+provided by the catalog, and the Lucide components remain in the presentation
+layer, shared with the design system preview.
 
 The desktop sidebar is persistent and scrollable independently of content.
 Below the `lg` breakpoint (64rem), the same navigation structure is presented
@@ -195,7 +236,8 @@ account system or database is required for the planned tools. Vercel serves
 these assets after the corresponding Git integration deployment.
 
 Automated checks run lint, format verification, TypeScript, Vitest and the
-production build. Route tests verify the planned category/tool combinations,
-unique paths and invalid lookups. Each new tool should include processing tests
+production build. Catalog and route tests verify metadata, registry coverage,
+priority and availability filters, search, unique paths and invalid lookups.
+Each new tool should include processing tests
 and be tested in the browser for accessibility, file handling and local-only
 processing before it is considered ready for publication.

@@ -6,8 +6,4 @@ export type ToolRoute = {
   readonly name: string;
 };
 
-export type CategoryManifest<Id extends CategoryId = CategoryId> = {
-  readonly id: Id;
-  readonly name: string;
-  readonly tools: readonly ToolRoute[];
-};
+export type ToolId = `${CategoryId}/${string}`;

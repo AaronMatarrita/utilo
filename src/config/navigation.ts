@@ -1,5 +1,4 @@
-import { categoryManifests, getTool } from "@/config/tool-routes";
-import { categoryPath, toolPath } from "@/lib/routes";
+import { categoryCatalog, getTool } from "@/config/tools";
 
 export type NavigationLink = {
   href: string;
@@ -11,11 +10,14 @@ export const overviewNavigation = {
   favorites: { href: "/favorites", label: "Favorites" },
 } satisfies Record<string, NavigationLink>;
 
-export const categoryNavigation = categoryManifests.map(({ id, name }) => ({
-  id,
-  href: categoryPath(id),
-  label: name,
-}));
+export const categoryNavigation = categoryCatalog.map(
+  ({ id, name, path, icon }) => ({
+    id,
+    href: path,
+    label: name,
+    icon,
+  }),
+);
 
 function normalizePathname(pathname: string): string {
   return pathname.replace(/\/+$/, "") || "/";
@@ -51,7 +53,11 @@ export function getBreadcrumbs(pathname: string): NavigationLink[] {
   }
 
   const [, category, slug, ...rest] = path.split("/");
-  const categoryLink = categoryNavigation.find(({ id }) => id === category);
+  const entry = categoryNavigation.find(({ id }) => id === category);
+  const categoryLink: NavigationLink | undefined = entry && {
+    href: entry.href,
+    label: entry.label,
+  };
 
   if (categoryLink && !slug && rest.length === 0) {
     return [allTools, categoryLink];
@@ -65,7 +71,7 @@ export function getBreadcrumbs(pathname: string): NavigationLink[] {
         allTools,
         categoryLink,
         {
-          href: toolPath(route.category.id, route.tool.slug),
+          href: route.tool.path,
           label: route.tool.name,
         },
       ];
