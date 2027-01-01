@@ -150,6 +150,11 @@ announced through live regions, and errors are visible. File format and size
 checks provide early feedback; actual parsers must validate their input.
 File metadata and results stay in the browser.
 
+Text comparisons use parallel text panes that stack on compact screens, with
+accent-colored underlined additions and destructive-colored strikethrough
+removals. Visible markers identify changed whitespace and line breaks. Each
+pane has a labeled keyboard-accessible scroll region.
+
 ## Accessibility and interaction
 
 - Target WCAG 2.2 AA. Use the semantic theme pairs for sufficient text

@@ -148,6 +148,12 @@ with a basic Unicode fallback if the browser lacks `Intl.Segmenter`. Whitespace
 is excluded from the second character count; blank lines separate paragraphs.
 Reading time uses 200 words per minute, rounded up to the nearest second.
 
+The Text comparison tool uses `diff` (jsdiff) in its `compare-text.ts` module
+for word, punctuation and whitespace differences and a copyable unified patch.
+It preserves the input text on each side of the comparison, bounds expensive
+diff calculations with a timeout, and displays the result using shared panels
+and actions. React renders input as text; tool content stays in memory.
+
 Static content such as the homepage, `/favorites` and `/design-system` has
 its own fixed App Router route and is independent of category registrations.
 
