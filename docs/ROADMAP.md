@@ -24,7 +24,7 @@ utilities are planned for v1.1.0, bringing the planned catalog to nineteen tools
 Complete these tasks in order before resuming issue #19. They are part of the
 v0.1.0 milestone and required for the public preview.
 
-- [ ] [#46 — Refine design system based on Stitch](https://github.com/AaronMatarrita/utilo/issues/46).
+- [x] [#46 — Refine design system based on Stitch](https://github.com/AaronMatarrita/utilo/issues/46).
       Adopt the new visual identity, local typography, semantic feedback, and both
       themes. Update the interactive design preview and verify accessibility.
 - [ ] [#47 — Refine application shell and tool workspace](https://github.com/AaronMatarrita/utilo/issues/47).

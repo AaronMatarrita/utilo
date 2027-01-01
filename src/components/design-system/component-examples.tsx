@@ -10,6 +10,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Trash2,
+  TriangleAlert,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { copyText } from "@/lib/browser/clipboard";
@@ -127,13 +128,13 @@ export function ComponentExamples() {
 
           {feedback ? (
             <Alert
-              variant={feedback.kind === "error" ? "destructive" : "default"}
+              variant={feedback.kind === "error" ? "destructive" : "success"}
               role={feedback.kind === "error" ? "alert" : "status"}
             >
               {feedback.kind === "error" ? (
                 <CircleAlert aria-hidden="true" />
               ) : (
-                <CheckCircle2 aria-hidden="true" className="text-primary" />
+                <CheckCircle2 aria-hidden="true" />
               )}
               <AlertTitle>
                 {feedback.kind === "error" ? "Attention" : "Success"}
@@ -141,8 +142,8 @@ export function ComponentExamples() {
               <AlertDescription>{feedback.message}</AlertDescription>
             </Alert>
           ) : (
-            <Alert role="status" className="bg-muted">
-              <Info aria-hidden="true" className="text-muted-foreground" />
+            <Alert role="status" variant="info">
+              <Info aria-hidden="true" />
               <AlertTitle>Ready</AlertTitle>
               <AlertDescription>
                 Choose an action to see its feedback state.
@@ -200,17 +201,37 @@ export function ComponentExamples() {
           <Separator />
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>Ready</Badge>
+            <Badge variant="success">
+              <CheckCircle2 aria-hidden="true" />
+              Ready
+            </Badge>
             <Badge variant="secondary">Local processing</Badge>
-            <Badge variant="outline">Optional</Badge>
-            <Badge variant="destructive">Error</Badge>
+            <Badge variant="info">
+              <Info aria-hidden="true" />
+              Information
+            </Badge>
+            <Badge variant="warning">
+              <TriangleAlert aria-hidden="true" />
+              Warning
+            </Badge>
+            <Badge variant="destructive">
+              <CircleAlert aria-hidden="true" />
+              Error
+            </Badge>
           </div>
 
-          <Alert role="note" className="bg-muted">
-            <ShieldCheck aria-hidden="true" className="text-primary" />
+          <Alert role="note" variant="success">
+            <ShieldCheck aria-hidden="true" />
             <AlertTitle>Privacy by design</AlertTitle>
             <AlertDescription>
               Provide clear feedback whenever input or output is handled.
+            </AlertDescription>
+          </Alert>
+          <Alert role="note" variant="warning">
+            <TriangleAlert aria-hidden="true" />
+            <AlertTitle>Check your input</AlertTitle>
+            <AlertDescription>
+              Review the selected format before processing.
             </AlertDescription>
           </Alert>
         </CardContent>

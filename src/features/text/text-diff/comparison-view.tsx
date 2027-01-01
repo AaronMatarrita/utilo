@@ -2,9 +2,9 @@ import type { TextChange, TextComparison } from "./compare-text";
 
 const changeStyles = {
   added:
-    "rounded-sm bg-accent text-accent-foreground decoration-2 underline underline-offset-2",
+    "rounded-sm bg-success text-success-foreground decoration-2 underline underline-offset-2",
   removed:
-    "rounded-sm bg-destructive/10 text-destructive line-through decoration-2",
+    "rounded-sm bg-destructive-muted text-destructive-muted-foreground line-through decoration-2",
 };
 
 function visibleChange(text: string): string {
@@ -74,11 +74,11 @@ export function ComparisonView({ comparison }: { comparison: TextComparison }) {
         </p>
       ) : (
         <div className="flex flex-wrap gap-2 text-caption font-medium">
-          <span className="rounded-md bg-accent px-3 py-1.5 text-accent-foreground">
+          <span className="rounded-md bg-success px-3 py-1.5 text-success-foreground">
             + {numberFormat.format(additions)} added{" "}
             {additions === 1 ? "segment" : "segments"}
           </span>
-          <span className="rounded-md bg-destructive/10 px-3 py-1.5 text-destructive">
+          <span className="rounded-md bg-destructive-muted px-3 py-1.5 text-destructive-muted-foreground">
             − {numberFormat.format(removals)} removed{" "}
             {removals === 1 ? "segment" : "segments"}
           </span>

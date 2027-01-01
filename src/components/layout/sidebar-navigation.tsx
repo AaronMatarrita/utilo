@@ -62,7 +62,7 @@ export function SidebarNavigation({
         <Link
           href="/"
           onClick={onNavigate}
-          className="text-section rounded-sm font-bold tracking-tight"
+          className="font-heading text-section rounded-sm font-bold tracking-tight"
         >
           Utilo
         </Link>
@@ -110,7 +110,7 @@ export function SidebarNavigation({
       <div className="flex shrink-0 items-center gap-2 border-t border-sidebar-border px-5 py-5 text-caption text-muted-foreground">
         <ShieldCheck
           aria-hidden="true"
-          className="size-5 shrink-0 text-primary"
+          className="size-5 shrink-0 text-success-foreground"
           strokeWidth={1.8}
         />
         <span>Processed on your device</span>

@@ -26,6 +26,11 @@ describe("Design system", () => {
     expect(html).toContain("Tool workspace");
     expect(html).toContain("Sample file");
     expect(html).toContain("Output preview");
+    expect(html).toContain("DM Sans");
+    expect(html).toContain("Geist Mono");
+    expect(html).toContain('data-variant="success"');
+    expect(html).toContain('data-variant="warning"');
+    expect(html).toContain('data-variant="info"');
   });
 
   it("preserves disabled button and input validation attributes", () => {

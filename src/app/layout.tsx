@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import { ApplicationShell } from "@/components/layout/application-shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import { FavoritesProvider } from "@/components/favorites/favorites-provider";

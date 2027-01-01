@@ -3,7 +3,7 @@
 Utilo is a privacy-first collection of everyday digital tools. Its interface
 uses a quiet visual hierarchy, restrained color, recognizable controls and
 clear data-processing feedback. The product name is presented as plain text
-in Instrument Sans; a dedicated logo is deferred.
+in DM Sans; a dedicated logo is deferred.
 
 The design system uses shadcn/ui primitives, Lucide icons and Tailwind CSS.
 The working component preview is available at `/design-system` during product
@@ -18,10 +18,11 @@ refinement is tracked in issues [#46](https://github.com/AaronMatarrita/utilo/is
 [#47](https://github.com/AaronMatarrita/utilo/issues/47) and
 [#48](https://github.com/AaronMatarrita/utilo/issues/48).
 
-The following targets are approved for implementation. The subsequent sections
-document the current, implemented baseline until those tasks are completed.
+The palette, typography and component refinement in #46 are implemented. The
+shell and workspace changes in #47 and #48 remain the next steps. The following
+sections document the reference direction and implemented tokens and controls.
 
-### Target identity
+### Reference identity
 
 | Reference color | Hex       | Intended use                       |
 | --------------- | --------- | ---------------------------------- |
@@ -32,13 +33,11 @@ document the current, implemented baseline until those tasks are completed.
 | Blue            | `#0051AF` | Information and technical emphasis |
 | Warm surface    | `#FFF8F6` | Light theme base surface           |
 
-Map the reference colors to the existing semantic token system. Define complete
-light and dark palettes, including foregrounds, surfaces, border and focus
-colors, disabled controls, and success, warning, information and error states.
-Validate actual foreground/background pairs for contrast. Keep the established
-Light, Dark and System preferences and the textual Utilo wordmark. Design the
-dark variant as part of the refinement because the reference primarily depicts
-the light theme.
+The semantic tokens below map the reference colors to complete light and dark
+palettes. The warm dark surfaces complement the terracotta action accents and
+teal positive status colors. Both themes include disabled controls, validation
+and status feedback. Light, Dark and System preferences and textual branding
+are retained.
 
 Use locally served DM Sans for headings, Geist for interface text and Geist
 Mono for code, editors and technical values. Apply a compact hierarchy and
@@ -77,27 +76,41 @@ Use semantic classes such as `bg-background`, `text-foreground`, `bg-primary`
 and `border-input`. The theme values live in `src/app/globals.css` and map to
 shadcn/ui's CSS variables.
 
-| Token                    | Light     | Dark      | Purpose                        |
-| ------------------------ | --------- | --------- | ------------------------------ |
-| `background`             | `#F5F7F5` | `#111C1B` | Page canvas                    |
-| `foreground`             | `#182624` | `#F5F7F5` | Primary text                   |
-| `card`                   | `#FFFFFF` | `#1C2B29` | Cards and contained surfaces   |
-| `primary`                | `#006B63` | `#63E6CF` | Primary action and emphasis    |
-| `primary-foreground`     | `#FFFFFF` | `#182624` | Text on primary actions        |
-| `secondary`              | `#E5EFEB` | `#293E39` | Secondary actions              |
-| `muted`                  | `#EAF0ED` | `#293E39` | Subdued surfaces               |
-| `muted-foreground`       | `#526963` | `#A8BEB8` | Supporting content             |
-| `accent`                 | `#D5F5EB` | `#254A41` | Selected and hovered surfaces  |
-| `accent-foreground`      | `#145B51` | `#A4F6E4` | Text on accent surfaces        |
-| `border`                 | `#D8E2DE` | `#344946` | Decorative separators          |
-| `input`                  | `#83968F` | `#6C857D` | Interactive control boundary   |
-| `ring`                   | `#006B63` | `#63E6CF` | Focus indicator                |
-| `destructive`            | `#B32635` | `#FF9FA6` | Errors and destructive actions |
-| `destructive-foreground` | `#FFFFFF` | `#351114` | Text on destructive actions    |
+| Token                          | Light     | Dark      | Purpose                       |
+| ------------------------------ | --------- | --------- | ----------------------------- |
+| `background`                   | `#FFF8F6` | `#1C1715` | Page canvas                   |
+| `foreground`                   | `#2B201D` | `#F5EDE8` | Primary text                  |
+| `card`                         | `#FFFFFF` | `#241D1A` | Cards and contained surfaces  |
+| `popover`                      | `#FFFFFF` | `#2A221E` | Overlay surfaces              |
+| `primary`                      | `#9B2F00` | `#FFAA85` | Primary action and emphasis   |
+| `primary-foreground`           | `#FFFFFF` | `#39170A` | Text on primary actions       |
+| `primary-hover`                | `#C2410C` | `#FFC0A2` | Primary hover                 |
+| `secondary`                    | `#F4E8E3` | `#332924` | Secondary actions             |
+| `muted`                        | `#F7EFEB` | `#2D2420` | Subdued surfaces              |
+| `muted-foreground`             | `#6A554D` | `#C1ACA2` | Supporting content            |
+| `accent`                       | `#FBE8E0` | `#462C22` | Selected and hovered surfaces |
+| `accent-foreground`            | `#842600` | `#FFD0BA` | Text on accent surfaces       |
+| `border`                       | `#E2D0C8` | `#483830` | Decorative separators         |
+| `input`                        | `#9A7869` | `#9A7B6C` | Interactive control boundary  |
+| `ring`                         | `#9B2F00` | `#FFAA85` | Focus indicator               |
+| `disabled`                     | `#F1E9E5` | `#352B26` | Disabled controls             |
+| `disabled-foreground`          | `#79645D` | `#AE9B90` | Disabled control text         |
+| `success`                      | `#99EFE5` | `#133C37` | Positive result surface       |
+| `success-foreground`           | `#006A63` | `#99EFE5` | Positive result text          |
+| `warning`                      | `#FFF1C2` | `#4A361C` | Warning surface               |
+| `warning-foreground`           | `#754600` | `#FFD58B` | Warning text                  |
+| `info`                         | `#E3EFFF` | `#20334A` | Information surface           |
+| `info-foreground`              | `#0051AF` | `#A6CCFF` | Information text              |
+| `destructive`                  | `#B4232C` | `#FF9B99` | Destructive actions           |
+| `destructive-foreground`       | `#FFFFFF` | `#3E1113` | Text on destructive actions   |
+| `destructive-muted`            | `#FCE6E5` | `#452427` | Error and deletion surface    |
+| `destructive-muted-foreground` | `#8B1D25` | `#FFB0A8` | Error and deletion text       |
 
-Popover and sidebar tokens follow the card and accent pairs. Chart tokens
-are reserved for future data tools. Status messages use text and icons in
-addition to color.
+Card, popover and secondary foregrounds follow `foreground`. The sidebar
+surface is `#FCF0EB` in light mode and `#241D1A` in dark mode, with shared accent
+and focus tokens. Chart tokens are reserved for future data tools. Status
+messages use text and icons in addition to color. Additions use the success
+pair and underlines; deletions use the destructive-muted pair and strikethrough.
 
 The user can choose Light, Dark or System. System is the initial preference.
 The selected theme is saved under `utilo-theme` in localStorage; it follows
@@ -114,37 +127,39 @@ before hydration using next-themes to minimize visual flashing.
 
 ## Typography
 
-The application uses Instrument Sans for UI and IBM Plex Mono for source
-code, structured data and technical examples. Fontsource delivers both
-families from local build assets, so the application makes no external font
+The application uses DM Sans for headings, Geist for interface content, and
+Geist Mono for source code, structured data and technical examples. Fontsource
+delivers all three variable fonts from local build assets, so the application makes no external font
 requests at runtime.
 
 | Role            | Size / line height                | Weight |
 | --------------- | --------------------------------- | ------ |
-| Display         | 48 / 54 px (32 / 38 px on mobile) | 700    |
-| Page title      | 32 / 40 px                        | 700    |
-| Section title   | 24 / 32 px                        | 600    |
-| Card title      | 18 / 24 px                        | 600    |
-| Body            | 16 / 24 px                        | 400    |
-| Supporting text | 14 / 20 px                        | 400    |
+| Display         | 36 / 44 px (28 / 34 px on mobile) | 600    |
+| Page title      | 28 / 34 px                        | 600    |
+| Section title   | 20 / 28 px                        | 600    |
+| Card title      | 16 / 22 px                        | 600    |
+| Body            | 14 / 22 px                        | 400    |
+| Supporting text | 13 / 20 px                        | 400    |
 | Label           | 12 / 16 px                        | 500    |
-| Code            | 14 / 22 px                        | 400    |
+| Code            | 13 / 20 px                        | 400    |
 
 Use the shared semantic utilities `text-display`, `text-page`, `text-section`,
 `text-card-title`, `text-body`, `text-caption`, `text-label`, and `text-code`.
-Use sentence case for interface text. Align numbers and code with the
-monospaced font where helpful.
+Use sentence case for interface text. Use `font-heading` for non-heading
+elements that present titles, and `font-mono` for technical content.
 
 ## Layout and shape
 
 - Use a 4 px spacing grid with common gaps of 4, 8, 12, 16, 24, 32 and 48 px.
-- Use 8 px control corners, 12 px cards and 16 px overlays.
+- Use 6 px control corners, 8 px cards and 12 px overlays. Compact badges use
+  4 px corners. Use simple 1 px structural separators and flat surfaces.
 - Favor clear borders and minimal shadow. Reserve stronger elevation for
   overlays and transient elements.
 - Prefer a responsive single-column layout on small screens. Add columns
   only when their content can retain comfortable reading width.
-- Default button and input heights are 40 px; use at least 44 px hit areas for
-  standalone touch navigation where possible. Keep icon-only controls labeled.
+- Default button and input heights are 40 px on compact screens and 36 px on
+  desktop. Standalone navigation and large icon controls retain 44 px targets.
+  Keep icon-only controls labeled and use 16 px input text on mobile.
 - Transition common interactive state changes in 150–200 ms and honor reduced
   motion preferences.
 
@@ -175,8 +190,8 @@ and Lucide icon library. Add further primitives when their features need them.
 | Card                     | Consistent titles, descriptions and content padding                          |
 | Input / Textarea / Label | Explicit labels, helper text and validation states                           |
 | Native select / Switch   | Labeled format choices and toggleable options                                |
-| Badge                    | Compact metadata and status labels                                           |
-| Alert                    | Accessible feedback and validation messages                                  |
+| Badge                    | Compact metadata and semantic success, warning, information and error labels |
+| Alert                    | Accessible feedback with matching semantic surfaces                          |
 | Dropdown menu            | Theme and other contextual choices                                           |
 | Sheet                    | Responsive navigation drawer                                                 |
 | Breadcrumb               | Current route and parent category hierarchy                                  |
@@ -212,7 +227,7 @@ checks provide early feedback; actual parsers must validate their input.
 File metadata and results stay in the browser.
 
 Text comparisons use parallel text panes that stack on compact screens, with
-accent-colored underlined additions and destructive-colored strikethrough
+teal underlined additions and destructive-colored strikethrough
 removals. Visible markers identify changed whitespace and line breaks. Each
 pane has a labeled keyboard-accessible scroll region.
 
@@ -228,7 +243,8 @@ pane has a labeled keyboard-accessible scroll region.
 - Copy and export tools operate on explicit user action. Tool data remains
   local to the browser, including during previews and validation.
 
-The selected token pairs achieve contrast ratios of approximately 14.54:1
-(light body text), 16.18:1 (dark body text), 6.40:1 (light primary button)
-and 10.25:1 (dark primary button). The target still requires checking the
-final interfaces with keyboard, contrast and responsive testing.
+Automated contrast checks evaluate the actual CSS token pairs in both themes,
+including text, status feedback, interactive borders and focus indicators.
+Regular text targets at least 4.5:1 and interactive boundaries at least 3:1.
+The complete release still requires accessibility and responsive validation
+across the tool catalog.
