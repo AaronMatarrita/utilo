@@ -29,7 +29,7 @@ Shared interface components use the [design system](DESIGN_SYSTEM.md).
 
 The [roadmap](ROADMAP.md) includes a three-stage design refinement before
 further tool implementation. The existing architecture remains the basis for
-the changes. Issue #46 updates the shared design tokens and components, #47
+the changes. Issue #46 completed the shared design token and component refinement, #47
 refines application composition, and #48 adapts the implemented text tools.
 Their target direction is documented in the [design system](DESIGN_SYSTEM.md).
 

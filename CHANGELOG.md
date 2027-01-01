@@ -23,3 +23,6 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   sentence and paragraph counts, reading-time estimation, copy and reset.
 - Add Text comparison with side-by-side word and whitespace differences,
   unified diff copying, empty and identical input handling, and reset.
+- Refine the shared design system with Stitch-inspired terracotta and warm
+  surfaces, a coordinated dark theme, DM Sans, Geist and Geist Mono, compact
+  controls and accessible semantic feedback.

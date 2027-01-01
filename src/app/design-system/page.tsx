@@ -10,17 +10,67 @@ export const metadata: Metadata = {
 };
 
 const colors = [
-  { name: "Canvas", token: "background", className: "bg-background" },
-  { name: "Surface", token: "card", className: "bg-card" },
-  { name: "Primary", token: "primary", className: "bg-primary" },
-  { name: "Accent", token: "accent", className: "bg-accent" },
-  { name: "Muted", token: "muted", className: "bg-muted" },
-  { name: "Destructive", token: "destructive", className: "bg-destructive" },
+  {
+    name: "Canvas",
+    token: "background",
+    className: "bg-background text-foreground",
+  },
+  { name: "Surface", token: "card", className: "bg-card text-card-foreground" },
+  {
+    name: "Primary",
+    token: "primary",
+    className: "bg-primary text-primary-foreground",
+  },
+  {
+    name: "Primary hover",
+    token: "primary-hover",
+    className: "bg-primary-hover text-primary-foreground",
+  },
+  {
+    name: "Secondary",
+    token: "secondary",
+    className: "bg-secondary text-secondary-foreground",
+  },
+  {
+    name: "Accent",
+    token: "accent",
+    className: "bg-accent text-accent-foreground",
+  },
+  {
+    name: "Muted",
+    token: "muted",
+    className: "bg-muted text-muted-foreground",
+  },
+  {
+    name: "Success",
+    token: "success",
+    className: "bg-success text-success-foreground",
+  },
+  {
+    name: "Information",
+    token: "info",
+    className: "bg-info text-info-foreground",
+  },
+  {
+    name: "Warning",
+    token: "warning",
+    className: "bg-warning text-warning-foreground",
+  },
+  {
+    name: "Error",
+    token: "destructive-muted",
+    className: "bg-destructive-muted text-destructive-muted-foreground",
+  },
+  {
+    name: "Disabled",
+    token: "disabled",
+    className: "bg-disabled text-disabled-foreground",
+  },
 ];
 
 export default function DesignSystem() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <div className="space-y-3">
         <h1 className="text-page sm:text-display">Design system</h1>
         <p className="text-body max-w-2xl text-muted-foreground">
@@ -33,23 +83,30 @@ export default function DesignSystem() {
         <h2 id="foundations-heading" className="text-section">
           Foundations
         </h2>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle>Color palette</CardTitle>
             </CardHeader>
             <CardContent>
-              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
                 {colors.map((color) => (
-                  <div key={color.token} className="min-w-0 space-y-2">
+                  <div
+                    key={color.token}
+                    className="min-w-0 overflow-hidden rounded-md border"
+                  >
                     <div
                       aria-hidden="true"
-                      className={`h-16 rounded-md border ${color.className}`}
-                    />
-                    <dt className="text-caption font-medium">{color.name}</dt>
-                    <dd className="text-label font-mono text-muted-foreground">
-                      {color.token}
-                    </dd>
+                      className={`flex h-14 items-center px-3 font-heading text-section ${color.className}`}
+                    >
+                      Aa
+                    </div>
+                    <div className="space-y-1 border-t px-3 py-2">
+                      <dt className="text-caption font-medium">{color.name}</dt>
+                      <dd className="text-label font-mono wrap-anywhere text-muted-foreground">
+                        {color.token}
+                      </dd>
+                    </div>
                   </div>
                 ))}
               </dl>
@@ -60,21 +117,34 @@ export default function DesignSystem() {
             <CardHeader>
               <CardTitle>Typography</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
+            <CardContent className="grid gap-4 md:grid-cols-3 md:divide-x">
+              <div className="min-w-0 space-y-2 md:pr-4">
                 <p className="text-label text-muted-foreground">
-                  Instrument Sans
+                  DM Sans · Headings
                 </p>
-                <p className="text-page">Everyday digital tools.</p>
-                <p className="text-body text-muted-foreground">
-                  Simple tools for the tasks you do every day.
+                <p className="font-heading text-page">
+                  Everyday digital tools.
+                </p>
+                <p className="font-heading text-card-title">
+                  Find your next tool
                 </p>
               </div>
-              <div className="space-y-2 border-t pt-5">
+              <div className="min-w-0 space-y-2 md:pr-4">
                 <p className="text-label text-muted-foreground">
-                  IBM Plex Mono
+                  Geist · Interface
                 </p>
-                <pre className="text-code overflow-x-auto rounded-md bg-muted p-4">
+                <p className="text-body font-medium">
+                  Simple tools for everyday tasks.
+                </p>
+                <p className="text-body text-muted-foreground">
+                  Process inputs, review results and copy your output.
+                </p>
+              </div>
+              <div className="min-w-0 space-y-2">
+                <p className="text-label text-muted-foreground">
+                  Geist Mono · Technical content
+                </p>
+                <pre className="text-code overflow-x-auto rounded-md border bg-muted p-3">
                   {`{\n  "status": "ready",\n  "processing": "local"\n}`}
                 </pre>
               </div>
@@ -107,7 +177,7 @@ export default function DesignSystem() {
             return (
               <li
                 key={id}
-                className="flex items-center gap-4 rounded-lg border bg-card p-4"
+                className="flex items-center gap-3 rounded-lg border bg-card p-3"
               >
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
                   <Icon

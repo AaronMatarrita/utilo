@@ -9,7 +9,7 @@ export function FavoritesStorageNotice() {
   if (status !== "unavailable") return null;
 
   return (
-    <Alert className="mb-6">
+    <Alert variant="warning" className="mb-6">
       <CircleAlert aria-hidden="true" />
       <AlertDescription>
         Local storage is unavailable. Your favorites will be kept for this

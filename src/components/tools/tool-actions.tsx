@@ -136,11 +136,8 @@ export function ToolActions({
       </div>
       <div role="status" className="text-caption text-muted-foreground">
         {currentFeedback && !currentFeedback.error && (
-          <span className="flex items-center gap-2">
-            <CheckCircle2
-              aria-hidden="true"
-              className="size-4 shrink-0 text-primary"
-            />
+          <span className="flex items-center gap-2 text-success-foreground">
+            <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" />
             {currentFeedback.message}
           </span>
         )}

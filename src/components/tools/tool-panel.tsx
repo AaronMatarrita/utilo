@@ -24,18 +24,18 @@ export function ToolPanel({
   footer,
 }: ToolPanelProps) {
   return (
-    <Card className="h-full min-w-0 gap-5">
-      <CardHeader className="px-4 sm:px-6">
+    <Card className="h-full min-w-0 gap-4">
+      <CardHeader className="px-4 sm:px-5">
         <CardTitle>
           <Heading>{title}</Heading>
         </CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
-      <CardContent className="min-w-0 flex-1 space-y-4 px-4 sm:px-6">
+      <CardContent className="min-w-0 flex-1 space-y-4 px-4 sm:px-5">
         {children}
       </CardContent>
       {footer && (
-        <CardFooter className="block border-t px-4 pt-4 sm:px-6">
+        <CardFooter className="block border-t px-4 pt-3 sm:px-5">
           {footer}
         </CardFooter>
       )}
