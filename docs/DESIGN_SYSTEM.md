@@ -10,6 +10,67 @@ The working component preview is available at `/design-system` during product
 development. It demonstrates the actual components in both themes without
 depending on static mockups.
 
+## Approved visual refinement (v0.1.0)
+
+The [Stitch prototype](https://stitch.google.com/projects/16071485197381265980)
+defines the target direction for a compact utility workspace. The visual
+refinement is tracked in issues [#46](https://github.com/AaronMatarrita/utilo/issues/46),
+[#47](https://github.com/AaronMatarrita/utilo/issues/47) and
+[#48](https://github.com/AaronMatarrita/utilo/issues/48).
+
+The following targets are approved for implementation. The subsequent sections
+document the current, implemented baseline until those tasks are completed.
+
+### Target identity
+
+| Reference color | Hex       | Intended use                       |
+| --------------- | --------- | ---------------------------------- |
+| Terracotta      | `#9B2F00` | Primary actions and selection      |
+| Warm orange     | `#C2410C` | Supporting accent and emphasis     |
+| Deep teal       | `#006A63` | Positive results and status        |
+| Light teal      | `#99EFE5` | Supporting positive surfaces       |
+| Blue            | `#0051AF` | Information and technical emphasis |
+| Warm surface    | `#FFF8F6` | Light theme base surface           |
+
+Map the reference colors to the existing semantic token system. Define complete
+light and dark palettes, including foregrounds, surfaces, border and focus
+colors, disabled controls, and success, warning, information and error states.
+Validate actual foreground/background pairs for contrast. Keep the established
+Light, Dark and System preferences and the textual Utilo wordmark. Design the
+dark variant as part of the refinement because the reference primarily depicts
+the light theme.
+
+Use locally served DM Sans for headings, Geist for interface text and Geist
+Mono for code, editors and technical values. Apply a compact hierarchy and
+consistent spacing, with structural dividers and subtle borders. Preserve
+readable text, visible focus, touch targets and reduced-motion behavior.
+
+### Target shell and workspace
+
+- Group direct tool destinations by the six existing categories. Keep home,
+  category discovery, favorites, current location and mobile navigation.
+- Provide a global keyboard-accessible tool switcher with Ctrl+K / Command+K.
+- Use a compact action bar for tool title, status, favorite and primary actions.
+- Use parallel input/output editors and optional settings or statistics panels,
+  with responsive stacking where horizontal space is insufficient.
+- Reuse line-numbered editors for suitable technical tools, plus shared actions,
+  file input, status badges, validation feedback and copy/download controls.
+- Prefer simple panels and dividers with clear scroll regions. Maintain useful
+  content width, labelled controls and concise status feedback on mobile.
+- Show actual validation, output sizes, metrics and processing states. The
+  prototype's sample values and version badge are reference content.
+
+### Existing tool adaptations
+
+Word counter uses the editor and statistics pattern, retaining live counts,
+reading time, copy, reset and favorites. Text comparison uses a parallel editor
+and result pattern with line numbers, line-level changes, swap sides and an
+optional ignore-whitespace mode. Preserve the current word-level highlights
+and unified diff copying. Both tools retain their routes and browser-local data.
+
+The remaining tools use the refined patterns as they are implemented according
+to the [roadmap](ROADMAP.md).
+
 ## Color and themes
 
 Use semantic classes such as `bg-background`, `text-foreground`, `bg-primary`
