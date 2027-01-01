@@ -2,8 +2,9 @@
 
 Utilo is a static, privacy-first Next.js App Router application. It organizes
 tools into independent feature modules and executes user data processing in the
-browser. Its core architecture supports the first public preview of ten tools
-and the complete initial catalog of fifteen tools.
+browser. Its core architecture supports the first public preview of ten tools,
+the complete initial catalog of fifteen tools and a planned expansion to
+nineteen tools in v1.1.0.
 
 ## Architecture overview
 
@@ -24,6 +25,34 @@ processing algorithms and feature-specific types. The configuration layer
 aggregates lightweight manifests for the typed tool catalog and static routing.
 Shared interface components use the [design system](DESIGN_SYSTEM.md).
 
+## Approved pre-preview refinement
+
+The [roadmap](ROADMAP.md) includes a three-stage design refinement before
+further tool implementation. The existing architecture remains the basis for
+the changes. Issue #46 updates the shared design tokens and components, #47
+refines application composition, and #48 adapts the implemented text tools.
+Their target direction is documented in the [design system](DESIGN_SYSTEM.md).
+
+The planned workspace refinement places common navigation, global search,
+tool headers, action bars, editor presentation and responsive pane composition
+in the shared component layer. Global search and navigation continue deriving
+destinations from the typed catalog. Retain stable tool IDs, routes, favorites,
+theme preferences and the static export model. Feature modules continue owning
+their processing functions and input/output state.
+
+For text comparison, extend the feature's pure processing contracts to support
+line-level differences, optional whitespace handling and rendering of line
+numbers; keep copy behavior consistent with the selected comparison semantics.
+Use shared editor presentation for other compatible tools. Keep reusable image
+decoding and transformation logic within the image module, with individual
+compression, resizing and format-conversion routes.
+
+The future Regex, YAML/JSON, SQL and JWT tool modules will be added through the
+existing data-only manifests and static route component registration when their
+release is implemented. JWT inspection and any subsequent signature verification
+must have distinct accurate result states. Continue local-only processing and
+avoid persisting tool inputs, including token content.
+
 ## Directory structure
 
 ```text
@@ -33,7 +62,6 @@ src/
 │   ├── page.tsx
 │   ├── design-system/
 │   ├── favorites/
-│   ├── favorites/
 │   ├── [category]/
 │   │   ├── page.tsx
 │   │   └── [tool]/page.tsx
@@ -41,6 +69,7 @@ src/
 │   └── robots.ts
 ├── components/
 │   ├── design-system/
+│   ├── favorites/
 │   ├── layout/
 │   ├── tools/
 │   └── ui/

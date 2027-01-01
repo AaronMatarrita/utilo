@@ -3,8 +3,13 @@
 Utilo is a privacy-first web application for everyday text, image, development,
 document, productivity and data tasks. It is an independent portfolio project.
 
-**Status:** Foundation in development. The public tool catalog is planned for the
-first preview release.
+**Status:** Word counter and Text comparison are implemented. A pre-preview
+visual refinement based on the approved Stitch prototype is planned before
+continuing with the remaining v0.1.0 tools.
+
+The roadmap targets ten tools for v0.1.0, fifteen for v1.0.0 and nineteen for
+v1.1.0. See the [roadmap](docs/ROADMAP.md) for the refinement sequence and
+release scope.
 
 ## Getting started
 
