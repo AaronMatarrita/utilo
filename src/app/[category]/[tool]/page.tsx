@@ -6,10 +6,12 @@ import { FavoriteToggle } from "@/components/favorites/favorite-toggle";
 import { getToolStaticParams } from "@/config/tool-routes";
 import { getTool } from "@/config/tools";
 import { WordCounter } from "@/features/text/word-counter/word-counter";
+import { TextComparison } from "@/features/text/text-diff/text-comparison";
 import type { ToolId } from "@/types/tool-route";
 
 const toolComponents: Partial<Record<ToolId, ComponentType>> = {
   "text/word-counter": WordCounter,
+  "text/text-diff": TextComparison,
 };
 
 type ToolPageProps = {

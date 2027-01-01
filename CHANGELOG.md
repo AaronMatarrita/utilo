@@ -21,3 +21,5 @@ Notable changes will be documented here. Releases follow Semantic Versioning.
   view, with cross-tab synchronization and a session fallback for blocked storage.
 - Add the first functional tool, Word counter, with live word, character,
   sentence and paragraph counts, reading-time estimation, copy and reset.
+- Add Text comparison with side-by-side word and whitespace differences,
+  unified diff copying, empty and identical input handling, and reset.

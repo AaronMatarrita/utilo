@@ -132,4 +132,20 @@ describe("Static route registrations", () => {
     expect(html).toContain('aria-label="Favorite Word counter"');
     expect(html).not.toContain("currently in development");
   });
+
+  it("renders the available text comparison with both inputs", async () => {
+    const html = renderToStaticMarkup(
+      <FavoritesProvider>
+        {await ToolPage({
+          params: Promise.resolve({ category: "text", tool: "text-diff" }),
+        })}
+      </FavoritesProvider>,
+    );
+    expect(getTool("text", "text-diff")?.tool.availability).toBe("available");
+    expect(html).toContain("Original text");
+    expect(html).toContain("Modified text");
+    expect(html).toContain("Compare texts");
+    expect(html).toContain('aria-label="Favorite Text comparison"');
+    expect(html).not.toContain("currently in development");
+  });
 });

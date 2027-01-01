@@ -40,7 +40,7 @@ export const textManifest = {
         "comparar",
       ],
       priority: "P0",
-      availability: "planned",
+      availability: "available",
     },
     {
       slug: "case-converter",
